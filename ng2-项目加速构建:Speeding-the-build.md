@@ -86,3 +86,25 @@ Use gulp-cached<br/>
 This keeps an in-memory cache of files (and their contents) that have passed through it. If a file has already passed through on the last run it will not be passed downstream. This means you only process what you need and save time + resources.<br/>
 这保持了通过它的文件的内存缓存。 如果文件在上次运行时已经通过，则不会向下游传递。 这意味着你只需要处理你所需要的，节省时间+资源。
 
+This means that files which haven't changed will not be processed, i.e. will not be stored onto the disk. The build has a clean task, which on each change of a file will remove dist/dev or dist/prod. This happens because we don't want to have files which have already been removed from your src directory existing in dist/ENV, since this can lead to unpredictable bugs.<br/>
+这意味着没有改变的文件将不被处理，例如：没有被存储在磁盘上。构建有一个叫做clean的任务，在每次更改文件将删除dist/dev或dist/prod。
+发生这种情况是因为我们不想有已经从您的src目录中删除的文件存在于dist/ENV目录中，因为这可能导致不可预测的错误。（意思就是说，src源代码目录中已经没有这个代码了，比如你删除了，但是如果没有清除掉上一次的build生成的文件，那么被删除的文件的对应的文件将还会在dist/env目录中）<br/>
+In order to take advantage of gulp-cached you must disable the relevant clean.{ENV} task in gulpfile.ts (e.g. inside build.dev). Otherwise, only the changed (uncached) build output files will remain (since everything else is removed during clean). Finally, in your JS build task, separate your source files from your typings and then pipe your source files through gulp-cached:
+为了利用gulp缓存的优势，您必须在gulpfile.ts（例如，build.dev内）禁用相关的"clean.{ENV}"任务。 否则，只有更改的（未缓存的）构建输出文件将保留（因为在清理期间删除其他内容）。 最后，在您的JS构建任务中，将您的源文件与您的输入分离，然后通过gulp缓存管道源文件：
+
+``````
+// Inside tools/tasks/project/build.js.dev.ts
+import * as merge from 'merge-stream';
+//...
+
+let typings = gulp.src([
+        'typings/browser.d.ts',
+        join(config.TOOLS_DIR + '/manual_typings/**/*.d.ts')]);
+let projectFiles = gulp.src(src)
+        .pipe(plugins.cached());
+let result = merge(typings,projectFiles)
+        .pipe(plugins.debug())
+        .pipe(plugins.plumber())
+        .pipe(plugins.sourcemaps.init())
+        .pipe(plugins.typescript(tsProject));
+``````
