@@ -108,3 +108,11 @@ let result = merge(typings,projectFiles)
         .pipe(plugins.sourcemaps.init())
         .pipe(plugins.typescript(tsProject));
 ``````
+
+For further discussions on tuning the performance, take a look at this issue.
+
+https://github.com/mgechev/angular-seed/issues/645
+
+https://github.com/mgechev/angular-seed/pull/1443
+
+https://github.com/mgechev/angular-seed/issues/1432
