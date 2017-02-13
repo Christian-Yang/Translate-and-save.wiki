@@ -83,5 +83,6 @@ In order to speedup the build you can just comment the tslint and css-lint tasks
 为了加快build构建,你可以提交tslint和CSS-lint任务，让你的文本编辑器或IDE照顾指出你的语法错误。<br/>
 Use gulp-cached<br/>
 使用gulp-cached<br/>
-
+This keeps an in-memory cache of files (and their contents) that have passed through it. If a file has already passed through on the last run it will not be passed downstream. This means you only process what you need and save time + resources.<br/>
+这保持了通过它的文件的内存缓存。 如果文件在上次运行时已经通过，则不会向下游传递。 这意味着你只需要处理你所需要的，节省时间+资源。
 
