@@ -27,13 +27,13 @@ This setup provides an acceptable balance between build speed and type checking.
 
 isolatedModules
 
-Using isolatedModules will lead to:
+Using isolatedModules will lead to:<br/>
 使用 isolatedModules  将会导致：
 
-Compiles files seperately and doesn't check types, which causes a big speed increase. You have to use gulp-plumber and TypeScript 1.5+.
+Compiles files seperately and doesn't check types, which causes a big speed increase. You have to use gulp-plumber and TypeScript 1.5+.<br/>
 分别编译文件和不检查类型，导致一个大的速度增加。你可以使用gulp-plumber和TypeScript 1.5+
 
-However, this way you're giving up the main feature of TypeScript - type checking. It is not recommended to enable this option for your production build, however, for development it could be a good strategy for increasing your build's speed. Most IDEs and text editors invoke the TypeScript compiler behind the scene and point out the type errors we did in our source files. In such case in order to speedup the build you can disable type checking in the build and let your text editor handles the rest.
+However, this way you're giving up the main feature of TypeScript - type checking. It is not recommended to enable this option for your production build, however, for development it could be a good strategy for increasing your build's speed. Most IDEs and text editors invoke the TypeScript compiler behind the scene and point out the type errors we did in our source files. In such case in order to speedup the build you can disable type checking in the build and let your text editor handles the rest.<br/>
 然而，这样你放弃的TypeScript的主要特征---类型检查。不建议启用此选项为您的production build(生产构建），但是，为development开发，它可能是一个很好的策略，提高您的建设速度。大多数IDE和文本编辑器调都能进行编译，这样就指出了在我们的源代码文件中TypeScipt编译类型错误。
 在这种情况下，为了加速构建，您可以在生成中禁用类型检查，并让您的文本编辑器处理其余部分。
 
