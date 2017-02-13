@@ -1,4 +1,3 @@
-Welcome to the Translate-and-save wiki!
 
 源文章地址：https://github.com/mgechev/angular-seed/wiki/Speeding-the-build-up
 
