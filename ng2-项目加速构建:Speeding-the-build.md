@@ -11,14 +11,14 @@ typescript进行编译时类型检查你所有的文件。build构建将会执�
 TYPED_COMPILE_INTERVAL config option<br/>
 类型-编译-间隔  配置选项
 
-The project build configuration now exposes a field called TYPED_COMPILE_INTERVAL. By default, this is set to 0, meaning a fully typed TypeScript compilation will be executed after each file change is saved. Changing this value in your project.config.ts can dramatically speed up the TypeScript compilation task.
+The project build configuration now exposes a field called TYPED_COMPILE_INTERVAL. By default, this is set to 0, meaning a fully typed TypeScript compilation will be executed after each file change is saved. Changing this value in your project.config.ts can dramatically speed up the TypeScript compilation task.<br/>
 项目build配置现在暴露了一个field字段叫做TYPED_COMPILE_INTERVAL。默认，情况下设置为0，这意味着当文件改变被保存的时候，一个完整的TypeScript类型编译将会被执行。改变这个值在你的project.config.ts就能够动态的加速TypeScript的编译任务。
 
-For example, setting TYPED_COMPILE_INTERVAL=5; means that a fully typed compile will be performed when running npm start. Then, the next 5 changes will trigger a cached, typeless compilation (using gulp-cached and isolatedModules). The next compile will be a fully typed compile, then 5 more typeless compiles, and so on.
+For example, setting TYPED_COMPILE_INTERVAL=5; means that a fully typed compile will be performed when running npm start. Then, the next 5 changes will trigger a cached, typeless compilation (using gulp-cached and isolatedModules). The next compile will be a fully typed compile, then 5 more typeless compiles, and so on.<br/>
 例如，设置TYPED_COMPILE_INTERVAL=5；意味着一个完整的类型编译将会被执行当执行npm  start的时候。而后，下一个5个改变将会触发一个缓存，
 没有类型的编译（使用gulp-cached和isolateModues）。接下来将是一个完全式编译编译，然后5个无类型的编译，等等。
 
-Finally, if a compile error is encountered at any time, the build will force fully typed compiler runs until the compile error is eliminated. Once any error(s) are fixed, the build then proceeds with alternating between typed and typeless compiles again.
+Finally, if a compile error is encountered at any time, the build will force fully typed compiler runs until the compile error is eliminated. Once any error(s) are fixed, the build then proceeds with alternating between typed and typeless compiles again.<br/>
 最后，如果在任何时候遇到编译错误，则build将强制完全类型的编译器运行，直到编译错误被消除。一旦任何的错误被修复，那么build将会===
 
 This setup provides an acceptable balance between build speed and type checking. So don't set TYPED_COMPILE_INTERVAL to a value that is too large, since the longer the interval, the longer it may take for a typed compile to run and identify type errors.
