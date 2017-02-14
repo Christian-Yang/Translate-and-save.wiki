@@ -19,7 +19,7 @@ For example, setting TYPED_COMPILE_INTERVAL=5; means that a fully typed compile 
 没有类型的编译（使用gulp-cached和isolateModues）。接下来将是一个完全式编译编译，然后5个无类型的编译，等等。
 
 Finally, if a compile error is encountered at any time, the build will force fully typed compiler runs until the compile error is eliminated. Once any error(s) are fixed, the build then proceeds with alternating between typed and typeless compiles again.<br/>
-最后，如果在任何时候遇到编译错误，则build将强制完全类型的编译器运行，直到编译错误被消除。一旦任何错误被修复，构建然后继续在类型化和非类型化编译之间交替。
+最后，如果在任何时候遇到编译错误，则build将强制完全类型的编译器运行，直到编译错误被消除。一旦任何错误被修复，构建然后继续在类型化和非类型化编译之间交替。<br/>
 This setup provides an acceptable balance between build speed and type checking. So don't set TYPED_COMPILE_INTERVAL to a value that is too large, since the longer the interval, the longer it may take for a typed compile to run and identify type errors.
 
 此设置在生成速度和类型检查之间提供了一个可接受的平衡。所以不要typed_compile_interval为值太大，因为间隔时间越长，可能需要更长时间的一个类型的编译运行和发现类型错误。
