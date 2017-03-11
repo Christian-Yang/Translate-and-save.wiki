@@ -115,3 +115,14 @@ rm -rf node_modules dist <br/>
 '# use rmdir /S/Q node_modules dist in Windows Command Prompt; use rm -r -fo node_modules,dist in Windows PowerShell<br/>
 npm install --save-dev @angular/cli@latest<br/>
 npm install<br/>
+
+You can find more details about changes between versions in CHANGELOG.md.<br/>
+您可以在CHANGELOG.md中找到有关版本之间更改的更多详细信息。<br/>
+
+Development Hints for hacking on Angular CLI:开发提示在Angular CLI上的黑客<br/>
+
+Working with master<br/>
+
+git clone https://github.com/angular/angular-cli.git<br/>
+cd angular-cli<br/>
+npm link<br/>
