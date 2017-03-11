@@ -27,12 +27,13 @@ Running unit tests<br/>
 运行单元测试<br/>
 ng test<br/>
 Tests will execute after a build is executed via Karma, and it will automatically watch your files for changes. You can run tests a single time via --watch=false or --single-run.<br/>
-
+一个karma构建执行之后，test测试才会被执行。并且它将会自动的监视你的文件改变。您可以通过--watch = false或--single-run单次运行测试<br/>
 Running end-to-end tests<br/>
+运行端到端的测试<br/>
 
 ng e2e<br/>
 Before running the tests make sure you are serving the app via ng serve. End-to-end tests are run via Protractor.<br/>
-
+运行测试之前，请确保您通过ng serve运行应用。 端到端测试通过Protractor（量角器）运行<br/>
 Additional Commands:附加命令<br/>
 ng new<br/>
 ng serve<br/>
