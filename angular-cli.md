@@ -63,21 +63,21 @@ ng g component my-new-component # using the alias<br/>
 ng generate component my-new-component<br/>
 ng g component my-new-component＃使用别名<br/>
 
-# components support relative path generation<br/>
-# if in the directory src/app/feature/ and you run<br/>
+'# components support relative path generation<br/>
+'# if in the directory src/app/feature/ and you run<br/>
 ng g component new-cmp<br/>
-＃组件支持相对路径生成<br/>
-＃如果在目录src/app/feature/中运行<br/>
+'＃组件支持相对路径生成<br/>
+'＃如果在目录src/app/feature/中运行<br/>
 ng g component new-cmp<br/>
 
-# your component will be generated in src/app/feature/new-cmp<br/>
-# but if you were to run<br/>
+'# your component will be generated in src/app/feature/new-cmp<br/>
+'# but if you were to run<br/>
 ng g component ../newer-cmp<br/>
-# your component will be generated in src/app/newer-cmp<br/>
-＃你的组件将在src/app/feature/new-cmp中生成<br/>
-＃但是如果你要run<br/>
+'# your component will be generated in src/app/newer-cmp<br/>
+'＃你的组件将在src/app/feature/new-cmp中生成<br/>
+'＃但是如果你要run<br/>
 ng g component ../newer-cmp<br/>
-＃你的组件将在src/app/newer-cmp中生成<br/>
+'＃你的组件将在src/app/newer-cmp中生成<br/>
 
 You can find all possible blueprints in the table below:<br/>
 您可以在下表中找到所有可能的蓝图：<br/>
