@@ -126,3 +126,11 @@ Working with master<br/>
 git clone https://github.com/angular/angular-cli.git<br/>
 cd angular-cli<br/>
 npm link<br/>
+
+
+Documentation<br/>
+文档
+The documentation for the Angular CLI is located in this repo's wiki.<br/>
+angular  ClI的文档都在这个专题的wiki上面<br/>
+License:许可证<br/>
+MIT:麻省理工学院<br/>
