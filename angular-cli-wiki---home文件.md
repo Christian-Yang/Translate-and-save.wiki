@@ -7,9 +7,9 @@ The Angular CLI is a tool to initialize, develop, scaffold and maintain Angular 
 Angular CLI是初始化，开发，支持和维护Angular应用程序的工具
 
 Getting Started<br/>
-入门
+入门<br/>
 To install the Angular CLI:<br/>
-要安装Angular CLI：
+要安装Angular CLI：<br/>
 npm install -g @angular/cli<br/>
 Generating and serving an Angular project via a development server Create and run a new project:<br/>
 通过开发服务器生成和提供Angular项目创建并运行一个新项目：<br/>
