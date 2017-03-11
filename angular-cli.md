@@ -1,13 +1,13 @@
-Angular CLI
+Angular CLI<br/>
 
-CLI for Angular applications based on the ember-cli project.
-基于ember-cli项目的Angular应用程序的CLI。
+CLI for Angular applications based on the ember-cli project.<br/>
+基于ember-cli项目的Angular应用程序的CLI。<br/>
 
-Note
-注意
+Note<br/>
+注意<br/>
 
-The CLI is now in Release Candidate (RC). If you are updating from a beta version, check out our RC Update Guide.
-CLI现在处于Release Candidate（RC）。 如果您正在从测试版更新，请查看我们的RC更新指南。(就是说不要在使用测试beta版本了，至少用使用RC版本)
+The CLI is now in Release Candidate (RC). If you are updating from a beta version, check out our RC Update Guide.<br/>
+CLI现在处于Release Candidate（RC）。 如果您正在从测试版更新，请查看我们的RC更新指南。(就是说不要在使用测试beta版本了，至少用使用RC版本)<br/>
 
 If you wish to collaborate, check out our issue list.
 如果您希望协作，请查看我们的问题列表。
