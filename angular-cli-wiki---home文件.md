@@ -22,7 +22,7 @@ Bundling<br/>
 捆绑<br/>
 All builds make use of bundling, and using the --prod flag in ng build --prod or ng serve --prod will also make use of uglifying and tree-shaking functionality.<br/>
 所有构建都使用捆绑，并且在ng build --prod或ng serve --prod中使用--prod标志也将利用丑化和树形抖动功能。<br/>
-【uglifying功能是什么？  tree-shaking功能是什么？】
+【uglifying功能是什么？  tree-shaking功能是什么？】<br/>
 Running unit tests<br/>
 运行单元测试<br/>
 ng test<br/>
