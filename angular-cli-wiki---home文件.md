@@ -21,7 +21,8 @@ Navigate to http://localhost:4200/. The app will automatically reload if you cha
 Bundling<br/>
 捆绑<br/>
 All builds make use of bundling, and using the --prod flag in ng build --prod or ng serve --prod will also make use of uglifying and tree-shaking functionality.<br/>
-所有构建都使用捆绑，并且在ng build --prod或ng serve --prod中使用--prod标志也将利用丑化和树形抖动功能。
+所有构建都使用捆绑，并且在ng build --prod或ng serve --prod中使用--prod标志也将利用丑化和树形抖动功能。<br/>
+【uglifying功能是什么？  tree-shaking功能是什么？】
 Running unit tests<br/>
 运行单元测试<br/>
 ng test<br/>
@@ -32,7 +33,7 @@ Running end-to-end tests<br/>
 ng e2e<br/>
 Before running the tests make sure you are serving the app via ng serve. End-to-end tests are run via Protractor.<br/>
 
-Additional Commands<br/>:附加命令
+Additional Commands:附加命令<br/>
 ng new<br/>
 ng serve<br/>
 ng generate<br/>
@@ -42,7 +43,7 @@ ng build<br/>
 ng get/ng set<br/>
 ng docs<br/>
 ng eject<br/>
-（注意上面的每一个都是一个连接可以点击）
+（注意上面的每一个都是一个连接可以点击）<br/>
 Additional Information:附加信息<br/>
 
 There are several stories which will walk you through setting up additional aspects of Angular applciations.<br/>
