@@ -25,9 +25,9 @@ Options<br/>
 --ssl flag to turn on SSL<br/>
 --ssl标志以打开SSL<br/>
 --ssl-key path to the SSL key<br/>
-- SSL密钥的-ssl-key路径<br/>
+--SSL密钥的-ssl-key路径<br/>
 --ssl-cert path to the SSL cert<br/>
-- SSL证书的-ssl-cert路径<br/>
+--SSL证书的-ssl-cert路径<br/>
 
 --open (-o) opens the app in the default browser<br/>
 --open（-o）在默认浏览器中打开应用程序<br/>
