@@ -93,3 +93,25 @@ Interface	ng g interface my-new-interface   产生一个新的interface<br/>
 Enum	        ng g enum my-new-enum             产生一个新的枚举<br/>
 Module	        ng g module my-module             产生一个新的模块<br/>
 <br/>
+
+Updating Angular CLI:更新Angular CLI<br/>
+
+If you're using Angular CLI beta.28 or less, you need to uninstall angular-cli package. It should be done due to changing of package's name and scope from angular-cli to @angular/cli:<br/>
+如果您使用Angular CLI beta.28或更低版本，则需要卸载angular-cli软件包。 应该这样做，因为将包名和范围从angular-cli更改为@ angular / cli：<br/>
+
+npm uninstall -g angular-cli<br/>
+npm uninstall --save-dev angular-cli<br/>
+
+To update Angular CLI to a new version, you must update both the global package and your project's local package.
+要将Angular CLI更新到新版本，必须同时更新全局包和项目的本地包。<br/>
+Global package:全局包<br/>
+
+npm uninstall -g @angular/cli<br/>
+npm cache clean<br/>
+npm install -g @angular/cli@latest<br/>
+
+Local project package:本地项目包：<br/>
+rm -rf node_modules dist <br/>
+'# use rmdir /S/Q node_modules dist in Windows Command Prompt; use rm -r -fo node_modules,dist in Windows PowerShell<br/>
+npm install --save-dev @angular/cli@latest<br/>
+npm install<br/>
