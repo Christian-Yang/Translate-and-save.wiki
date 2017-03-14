@@ -129,3 +129,58 @@ We use the component approach in our starter. This is the new standard for devel
  ├──tsconfig.webpack.json* webpack用于typescript的配置<br/>
  ├──package.json* npm用来管理它的依赖<br/>
  └──webpack.config.js* webpack主配置文件<br/>
+
+Getting Started<br/>
+入门
+Dependencies<br/>
+依赖
+What you need to run this app:<br/>
+您需要运行此应用程序：<br/>
+node and npm (brew install node)<br/>
+node和npm（brew安装node）<br/>
+Ensure you're running the latest versions Node v4.x.x+ (or v5.x.x) and NPM 3.x.x+<br/>
+确保您运行的是最新版本的Node v4.x.x +（或v5.x.x）和NPM 3.x.x +<br/>
+If you have nvm installed, which is highly recommended (brew install nvm) you can do a nvm install --lts && nvm use in $ to run with the latest Node LTS. You can also have this zsh done for you automatically<br/>
+如果你有nvm安装，这是强烈推荐（brew install nvm），你可以做一个nvm install --lts && nvm在$中使用运行与最新的node LTS。 你也可以自动完成这个zsh一旦你有这些，你应该安装这些全局与npm install --global：
+Once you have those, you should install these globals with npm install --global:<br/>
+
+webpack (npm install --global webpack)<br/>
+webpack-dev-server (npm install --global webpack-dev-server)<br/>
+karma (npm install --global karma-cli)<br/>
+protractor (npm install --global protractor)<br/>
+typescript (npm install --global typescript)<br/>
+
+Installing安装
+
+fork this repo<br/>
+clone your fork<br/>
+npm install webpack-dev-server rimraf webpack -g to install required global dependencies<br/>
+npm install to install all dependencies or yarn<br/>
+npm run server to start the dev server in another tab<br/>
+
+Running the app<br/>
+运行应用程序
+After you have installed all dependencies you can now run the app. Run npm run server to start a local server using webpack-dev-server which will watch, build (in-memory), and reload for you. The port will be displayed to you as http://0.0.0.0:3000 (or if you prefer IPv6, if you're using express server, then it's http://[::1]:3000/).<br/>
+安装所有依赖项后，您现在可以运行应用程序。 运行npm运行服务器以使用webpack-dev-server启动本地服务器，它将为您监视，构建（内存中）和重新加载。 该端口将显示为http://0.0.0.0:3000（或者如果您喜欢IPv6，如果您使用的是express服务器，则为http：// [:: 1]：3000 /）。
+server<br/>
+服务器<br/>
+'# development<br/>
+开发<br/>
+npm run server<br/>
+'# production<br/>
+生产<br/>
+npm run build:prod<br/>
+npm run server:prod<br/>
+Other commands<br/>
+其他命令<br/>
+build files<br/>
+构建文件<br/>
+'# development<br/>
+开发<br/>
+npm run build:dev<br/>
+'# production (jit)<br/>
+生产<br/>
+npm run build:prod<br/>
+'# AoT<br/>
+提前编译<br/>
+'npm run build:aot<br/>
