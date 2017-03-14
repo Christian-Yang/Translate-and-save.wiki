@@ -159,9 +159,9 @@ npm install to install all dependencies or yarn<br/>
 npm run server to start the dev server in another tab<br/>
 
 Running the app<br/>
-运行应用程序
+运行应用程序<br/>
 After you have installed all dependencies you can now run the app. Run npm run server to start a local server using webpack-dev-server which will watch, build (in-memory), and reload for you. The port will be displayed to you as http://0.0.0.0:3000 (or if you prefer IPv6, if you're using express server, then it's http://[::1]:3000/).<br/>
-安装所有依赖项后，您现在可以运行应用程序。 运行npm运行服务器以使用webpack-dev-server启动本地服务器，它将为您监视，构建（内存中）和重新加载。 该端口将显示为http://0.0.0.0:3000（或者如果您喜欢IPv6，如果您使用的是express服务器，则为http：// [:: 1]：3000 /）。
+安装所有依赖项后，您现在可以运行应用程序。 运行npm运行服务器以使用webpack-dev-server启动本地服务器，它将为您监视，构建（内存中）和重新加载。 该端口将显示为http://0.0.0.0:3000（或者如果您喜欢IPv6，如果您使用的是express服务器，则为http：// [:: 1]：3000 /）。<br/>
 server<br/>
 服务器<br/>
 '# development<br/>
