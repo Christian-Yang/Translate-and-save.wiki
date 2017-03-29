@@ -57,10 +57,49 @@ Source Maps for Templates<br/>
 Now when there is an error caused by something in one of your templates, we generate source maps that give a meaningful context in terms of the original template.<br/>
 现在，当您的一个模板中的某些内容发生错误时，我们会生成源映射，从而为原始模板提供有意义的上下文。<br/>
 Packaging Changes<br/>
-<br/>
+打包变更 <br/>
 Flat ES Modules (Flat ESM / FESM)<br/>
-
+扁平ES模块（扁平ESM / FESM）<br/>
 We now ship flattened versions of our modules ("rolled up" version of our code in the EcmaScript Module format, see example file ). This format should help tree-shaking, help reduce the size of your generated bundles, and speed up build, transpilation, and loading in the browser in certain scenarios.<br/>
+我们现在将我们的模块的扁平化版本（“rollup”版本的代码以EcmaScript模块格式发布），请参阅示例文件）。 这种格式应该有助于 tree-shaking树状摇晃，有助于减少生成的包的大小，并在某些情况下加快浏览器的构建，扩展和加载。
 <br/>
 Read more about the importance of Flat ES Modules in "The cost of small modules" <br/>
-<br/>
+阅读更多关于Flat ES模块在“小模块成本”中的重要性<br/>
+
+Experimental ES2015 Builds<br/>
+实验ES2015构建<br/>
+We now also ship our packages in the ES2015 Flat ESM format. This option is experimental and opt-in. Developers have reported up to 7% bundle size savings when combining these packages with Rollup. To try out these new packages, configure your build toolchain to resolve "es2015" property in package.json over the regular "module" property .<br/>
+我们现在还以ES2015 Flat ESM格式发货。 此选项是实验性的并选择加入。 当将这些软件包与Rollup组合时，开发人员已经报告了节省了高达7％的捆绑包大小。 要尝试这些新软件包，请配置您的构建工具链，以通过常规“module”属性解析package.json中的“es2015”属性。<br/>
+Experimental Closure Compatibility<br/>
+实验闭合兼容性<br/>
+All of our code now has Closure annotations, making it possible to take advantage of advanced Closure optimizations, resulting in smaller bundle sizes and better tree shaking.<br/>
+我们所有的代码现在都具有Closure注释，可以利用高级Closure优化，从而减少捆绑包的大小和更好的树状抖动。
+
+Updating to 4.0.0<br/>
+
+Updating to 4 is as easy as updating your Angular dependencies to the latest version, and double checking if you want animations. This will work for most use cases.
+更新到4与更新您的Angular依赖关系到最新版本一样简单，并重新检查是否需要动画。 这将适用于大多数用例。<br/>
+
+linux下升级：<br/>
+On Linux/Mac:<br/>
+npm install @angular/{common,compiler,compiler-cli,core,forms,http,platform-browser,platform-browser-dynamic,platform-server,router,animations}@latest typescript@latest --save<br/>
+windows下升级：<br/>
+On Windows:<br/>
+npm install @angular/common@latest @angular/compiler@latest @angular/compiler-cli@latest @angular/core@latest @angular/forms@latest @angular/http@latest @angular/platform-browser@latest @angular/platform-browser-dynamic@latest @angular/platform-server@latest @angular/router@latest @angular/animations@latest typescript@latest -- save<br/>
+Then run whatever ng serve or npm start command you normally use, and everything should work.<br/>
+然后运行您正常使用的任何ng服务或npm启动命令，一切都应该起作用。<br/>
+If you rely on Animations, import the new BrowserAnimationsModule from @angular/platform-browser/animations in your root NgModule. Without this, your code will compile and run, but animations will trigger an error. Imports from @angular/core were deprecated, use imports from the new package import { trigger, state, style, transition, animate } from '@angular/animations'; .<br/>
+如果您依靠动画，请从您的根NgModule中的@ angular / platform-browser / animations导入新的BrowserAnimationsModule。 没有这个，您的代码将编译并运行，但动画将触发错误。 来自@ angular / core的导入已被弃用，使用从“@ angular / animations”导入新包import {trigger，state，style，transition，animate}; 。<br/>
+We are beginning work on an interactive Angular Update Guide if you would like to see more information about making any needed changes to your application.<br/>
+如果您想查看有关对应用程序进行任何必要更改的更多信息，我们将开始使用交互式angular更新指南。<br/>
+Known Issues<br/>
+已知的问题<br/>
+One of the goals for version 4 was to make Angular compatible with TypeScript's strictNullChecks setting, allowing for a more restrictive subset of types to be mandated. We discovered during the RC period that there is more work to be done for this to function properly in all use cases, so we intentionally made 4.0 incompatible with the strictNullChecks setting in order to  avoid breaking apps that would otherwise eagerly adopt this TypeScript mode when the proper support lands in 4.1 (tracking issue is #15432 ).<br/>
+版本4的目标之一是使Angular与TypeScript的strictNullChecks设置兼容，允许强制更多限制类型的子集。 我们在RC期间发现，在所有用例中，为了正常运行，需要做更多的工作才能正常工作，所以我们有意制作了4.0与strictNullChecks设置不兼容的方法，以避免打破其他方式热门采用此TypeScript模式的应用程序 适当的支持位于4.1（跟踪问题是＃15432）。<br/>
+What's next?<br/>
+下一步是什么？
+We are in the process of setting the roadmap for the next 6 months, following the same cadence as our published release schedule for 2.x. You'll see patch updates to 4.0.0 and we are already getting started on 4.1. We are going to continue making Angular smaller and faster, and we're going to evolve capabilities such @angular/http , @angular/service-worker , and @angular/language-service out of experimental.<br/>
+我们正在按照我们发布的2.x发布时间表同样的节奏来制定未来6个月的路线图。 您将看到4.0.0的修补程序更新，我们已经开始使用4.1。 我们将继续使Angular越来越小，而且我们将从实验的角度演变@angular/http，@angular/service-worker和@angular/language-service等功能。
+You should also stay tuned for updates to our documentation, a stable release of the CLI, and guidance for library authors on packaging.<br/>
+您还应该继续关注我们的文档的更新，CLI的稳定版本，以及包装上图书馆作者的指导。<br/>
+
