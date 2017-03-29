@@ -10,11 +10,11 @@ In this release we deliver on our promise to make Angular applications smaller a
 在这个版本中，我们履行我们的承诺，使Angular应用程序更小更快。 这并不意味着我们已经完成，你会看到我们将重点放在未来几个月进一步改进【未来几个月还有重大的改进】。<br/>
 
 View Engine<br/>
-视图引擎
+视图引擎<br/>
 We’ve made changes under to hood to what AOT generated code looks like. These changes reduce the size of the generated code for your components by around 60%  in most cases. The more complex your templates are, the higher the savings.<br/>
-我们已经对AOT生成的代码看起来进行了更改。 在大多数情况下，这些更改会将生成的代码的大小减少约60％。 模板越复杂，节省越多。
+我们已经对AOT生成的代码看起来进行了更改。 在大多数情况下，这些更改会将生成的代码的大小减少约60％。 模板越复杂，节省越多。<br/>
 During our release candidate period, we heard from many developers that migrating to 4 reduced their production bundles by hundreds of kilobytes.<br/>
-在我们发布候选版本期间，我们从许多开发人员那里听到，迁移到angular 4个生产包的数量减少了几千千字节。
+在我们发布候选版本期间，我们从许多开发人员那里听到，迁移到angular 4个生产包的数量减少了几千千字节。<br/>
 Read the Design Doc to learn more about what we did with the View Engine.<br/>
 阅读设计文档，了解我们使用View Engine所做的更多信息。<br/>
 
