@@ -7,7 +7,7 @@ We are very excited to share this release with the community, as it includes som
 Smaller & Faster<br/>
 新特性是什么？  更小&更快
 In this release we deliver on our promise to make Angular applications smaller and faster. By no mean are we done yet, and you'll see us being focused on making further improvements in the coming months.<br/>
-在这个版本中，我们履行我们的承诺，使Angular应用程序更小更快。 我们完全没有意义，你会看到我们将重点放在未来几个月进一步改进【未来几个月还有重大的改进】。<br/>
+在这个版本中，我们履行我们的承诺，使Angular应用程序更小更快。 这并不意味着我们已经完成，你会看到我们将重点放在未来几个月进一步改进【未来几个月还有重大的改进】。<br/>
 
 View Engine<br/>
 视图引擎
