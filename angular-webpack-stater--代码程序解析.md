@@ -96,7 +96,6 @@ exports.root = root;
 ```
 
 ```
-//webpack.common.js
 /**
  * @author: @AngularClass
  */
@@ -109,33 +108,169 @@ const helpers = require('./helpers');
  */
 // problem with copy-webpack-plugin
 /*
-assets-webpack-plugin插件解决html文件的版本号的问题；
-我们上面学习过 html-webpack-plugin 这个插件，它可以自动添加版本号，但是对于很多前端开发的时候，我们的html页面是放在服务器端那边的部署，架构是前后端分离，因为html是在后台的，所以根本操作不了html，也不应该耦合。 
-我们可以通过webpack的 assets-webpack-plugin 插件生成一个记录了版本号的文件；详细的可以看官网地址是： https://www.npmjs.com/package/assets-webpack-plugin;
-首先我们需要在我们的项目下安装该插件：安装命令如下：
-npm install assets-webpack-plugin --save-dev
-详细情况，见这个网址：http://www.cnblogs.com/tugenhua0707/p/5576262.html#_labe9
+  assets-webpack-plugin
+  使用资源路径发布json文件的Webpack插件。
+  使用Webpack时，您可能希望在其中生成包含生成的散列（用于缓存清除）。
+  这个插件输出一个json文件与生成的资源的路径，所以你可以从别的地方找到它们。
+  就是说一个源文件和一个生成的文件之间通过json进行映射。
 */
 const AssetsPlugin = require('assets-webpack-plugin');
+/*
+http://www.css88.com/doc/webpack2/plugins/normal-module-replacement-plugin/
+ NormalModuleReplacementPlugin 是 webpack 一个内置插件。
+ NormalModuleReplacementPlugin允许您将与resourceRegExp匹配的资源替换为newResource。
+ 如果newResource是相对的，它相对于先前的资源被解析。
+ 如果newResource是一个函数，则期望覆盖所提供的资源的请求属性。
+ 这对于允许构建之间的不同行为是有用的。
+ 在构建开发环境时更换特定模块（了解更多）。
+ 如果说你有一个配置文件some/path/config.development.module.js
+ 和一个特殊的版本生产在some/path/config.production.module.js
+只需在构建生产时添加以下插件：
+new webpack.NormalModuleReplacementPlugin(
+【注意下面的路径被进行转移替换之后，就变成了/some/path/config.development.js/】
+  /some\/path\/config\.development\.js/,  
+  './config.production.js'
+);
+*/
 const NormalModuleReplacementPlugin = require('webpack/lib/NormalModuleReplacementPlugin');
+/*
+
+*/
 const ContextReplacementPlugin = require('webpack/lib/ContextReplacementPlugin');
+/*
+http://www.cnblogs.com/vajoy/p/4650467.html
+这里我们使用了一个 CommonsChunkPlugin 的插件，
+它用于提取多个入口文件的公共脚本部分，然后生成一个 common.js 来方便多页面之间进行复用
+*/
 const CommonsChunkPlugin = require('webpack/lib/optimize/CommonsChunkPlugin');
+/*
+http://www.cnblogs.com/grimm/p/5772444.html
+4. 拷贝资源插件
+copy-webpack-plugin
+官方这样解释 Copy files and directories in webpack,在webpack中拷贝文件和文件夹
+cnpm install --save-dev copy-webpack-plugin
+new CopyWebpackPlugin([{
+    from: __dirname + '/src/public'
+}]),
+作用：把public 里面的内容全部拷贝到编译目录
+参数          作用                       其他说明
+from  定义要拷贝的源目录           from: __dirname + '/src/public'
+to  定义要烤盘膛的目标目录         from: __dirname + '/dist'
+toType  file 或者 dir                  可选，默认是文件
+force 强制覆盖先前的插件                可选 默认false
+context 不知道作用                可选 默认 base context 可用 specific context
+flatten 只拷贝文件不管文件夹               默认是false
+ignore  忽略拷贝指定的文件              可以用模糊匹配
+*/
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+/*
+awesome-typescript-loader - 一个用于把TypeScript代码转译成ES5的加载器，
+它会由tsconfig.json文件提供指导
+https://angular.cn/docs/ts/latest/guide/webpack.html
+*/
 const CheckerPlugin = require('awesome-typescript-loader').CheckerPlugin;
+/*
+注意这个是html-elements-plugin目录下面的index.js文件
+*/
 const HtmlElementsPlugin = require('./html-elements-plugin');
+/*
+http://www.cnblogs.com/haogj/p/5160821.html
+这个插件用来简化创建服务于 webpack bundle 的 HTML 文件，尤其是对于在文件名中包含了 hash 值，
+而这个值在每次编译的时候都发生变化的情况。你既可以让这个插件来帮助你
+自动生成 HTML 文件，也可以使用 lodash 模板加载生成的 bundles，或者自己加载这些 bundles。
+这个插件可以帮助生成 HTML 文件，在 body 元素中，使用 script 来包含所有你的 webpack bundles，
+只需要在你的 webpack 配置文件中如下配置：
+*/
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+/*
+http://www.css88.com/doc/webpack2/plugins/loader-options-plugin/
+loader-options-plugin 和其他插件不同。它的用途是帮助人们从 webpack 1 迁移至 webpack 2。在 webpack 2 中对 webpack.config.js 的结构要求变得更加严格；不再开放扩展给其他的加载器/插件。webpack 2 推荐的使用方式是直接传递 options 给加载器/插件。换句话说，配置选项将不是全局/共享的。
+
+不过，在某个加载器升级为依靠直接传递给它的配置选项运行之前，可以使用 loader-options-plugin 来抹平差异。你可以通过这个插件配置全局/共享的加载器配置，使所有的加载器都能收到这些配置。
+
+在将来这个插件可能会被移除
+*/
 const LoaderOptionsPlugin = require('webpack/lib/LoaderOptionsPlugin');
+/*
+https://github.com/kossnocorp/assets-webpack-plugin
+增强html-webpack-plugin功能，使用不同的脚本部署选项，包括：
+异步属性
+延迟属性
+type =“module”属性;
+内联
+预加载资源提示;
+预取资源提示
+这是一个用于webpack插件的扩展插件html-webpack-plugin - 一个插件，可以简化HTML文件的创建，
+以便为您的Webpack包提供服务。
+原始的html-webpack-plugin将所有webpack生成的javascipt作为生成的html中的同步<script>元素。
+此插件允许您：
+添加这些元素的属性;
+内联代码中的元素;
+为初始和动态加载的脚本添加预取和预加载资源提示
+*/
 const ScriptExtHtmlWebpackPlugin = require('script-ext-html-webpack-plugin');
+/*
+ngc-webpack
+@ angular / compiler-cli Webpack包装器
+https://github.com/shlomiassaf/ngc-webpack
+*/
 const ngcWebpack = require('ngc-webpack');
+/**/
 
 /*
  * Webpack Constants
+   webpack定义的常量
  */
+
+ /*
+hasProcessFlag函数作用：
+process.argv （一个包含命令行参数的数组。
+第一个元素是’node’，第二个元素是JavaScript文件的文件名。接下来的元素则是附加的命令行参数。）
+node yang.js --color
+join() 方法用于把数组中的所有元素放入一个字符串。
+有进程标志?  这个函数的作用就是用来查看有没有指定的参数
+
+function hasProcessFlag(flag) {
+  return process.argv.join('').indexOf(flag) > -1;
+}
+*/
+//运行命令的时候是否有hot附加参数，如果有表示这个“热模块替换”
 const HMR = helpers.hasProcessFlag('hot');
+/*
+/*
+npm 提供一个npm_lifecycle_event变量，返回当前正在运行的脚本名称，
+比如pretest、test、posttest等等。
+所以，可以利用这个变量，在同一个脚本文件里面，为不同的npm scripts命令编写代码
+const EVENT = process.env.npm_lifecycle_event || '';
+function hasNpmFlag(flag) {
+  return EVENT.includes(flag);
+}
+看看当前运行的脚本名字中是否有aot标志，有就表示预编译
+https://angular.cn/docs/ts/latest/cookbook/aot-compiler.html#!#aot-jit
+*/
 const AOT = helpers.hasNpmFlag('aot');
+/*
+
+*/
 const METADATA = {
   title: 'Angular2 Webpack Starter by @gdi2290 from @AngularClass',
   baseUrl: '/',
+/*
+process.argv
+    一个包含命令行参数的数组。第一个元素为 'node'，第二个元素为 JavaScript 文件名。剩下的参数为附加的命令行参数。
+1 // print process.argv
+2 process.argv.forEach(function(val, index, array) {
+3   console.log(index + ': ' + val);
+4 });
+    输出将会是：
+
+$ node process-2.js one two=three four
+0: node
+1: /User/mjr/work/node/process-2.js
+2: one
+3: two=three
+4: four
+*/  
   isDevServer: helpers.isWebpackDevServer()
 };
 
@@ -145,6 +280,7 @@ const METADATA = {
  * See: http://webpack.github.io/docs/configuration.html#cli
  */
 module.exports = function (options) {
+  //判断是否是prod环境
   isProd = options.env === 'production';
   return {
 
@@ -152,7 +288,9 @@ module.exports = function (options) {
      * Cache generated modules and chunks to improve performance for multiple incremental builds.
      * This is enabled by default in watch mode.
      * You can pass false to disable it.
-     *
+     * 缓存生成的模块和块，以提高多个增量版本的性能。
+     * 默认情况下，在watch模式下启用。
+     * 你可以传递false来禁用它。
      * See: http://webpack.github.io/docs/configuration.html#cache
      */
     //cache: false,
@@ -164,7 +302,7 @@ module.exports = function (options) {
      * See: http://webpack.github.io/docs/configuration.html#entry
      */
     entry: {
-
+//【这里应该需要配置】
       'polyfills': './src/polyfills.browser.ts',
       'main':      AOT ? './src/main.browser.aot.ts' :
                   './src/main.browser.ts'
@@ -173,26 +311,29 @@ module.exports = function (options) {
 
     /*
      * Options affecting the resolving of modules.
-     *
+     * 影响模块解决的选项。
      * See: http://webpack.github.io/docs/configuration.html#resolve
      */
     resolve: {
 
       /*
        * An array of extensions that should be used to resolve modules.
-       *
+       * 应用于解析模块的扩展数组。
        * See: http://webpack.github.io/docs/configuration.html#resolve-extensions
        */
       extensions: ['.ts', '.js', '.json'],
 
       // An array of directory names to be resolved to the current directory
+      //要解析到当前目录的目录名称数组
+
+//【这里应该需要配置】      
       modules: [helpers.root('src'), helpers.root('node_modules')],
 
     },
 
     /*
      * Options affecting the normal modules.
-     *
+     * 影响正常模块的选项。
      * See: http://webpack.github.io/docs/configuration.html#module
      */
     module: {
@@ -201,13 +342,15 @@ module.exports = function (options) {
 
         /*
          * Typescript loader support for .ts
-         *
+         * 用于支持.ts的Typescript loader
          * Component Template/Style integration using `angular2-template-loader`
+         * 使用“angular2-template-loader”组件模板/样式集成
          * Angular 2 lazy loading (async routes) via `ng-router-loader`
-         *
+         * Angular 2懒加载（异步路由）通过`ng-router-loader'
          * `ng-router-loader` expects vanilla JavaScript code, not TypeScript code. This is why the
          * order of the loader matter.
-         *
+         * ng-router-loader`需要使用vanilla JavaScript代码，
+         * 而不是TypeScript代码。 这就是为什么装载机的顺序很重要
          * See: https://github.com/s-panferov/awesome-typescript-loader
          * See: https://github.com/TheLarkInn/angular2-template-loader
          * See: https://github.com/shlomiassaf/ng-router-loader
@@ -307,11 +450,16 @@ module.exports = function (options) {
 
     /*
      * Add additional plugins to the compiler.
-     *
+     * 向编译器添加额外的插件。
      * See: http://webpack.github.io/docs/configuration.html#plugins
      */
     plugins: [
       new AssetsPlugin({
+//【这里需要配置】        
+/*
+Optional. Defaults to the current directory.Path where to save the created JSON file.
+可选的.默认当前目录，路径用来保存创建的json文件。
+*/
         path: helpers.root('dist'),
         filename: 'webpack-assets.json',
         prettyPrint: true
@@ -320,7 +468,7 @@ module.exports = function (options) {
       /*
        * Plugin: ForkCheckerPlugin
        * Description: Do type checking in a separate process, so webpack don't need to wait.
-       *
+       * 插件：ForkCheckerPlugin     说明：在单独的进程中进行类型检查，因此Webpack不需要等待
        * See: https://github.com/s-panferov/awesome-typescript-loader#forkchecker-boolean-defaultfalse
        */
       new CheckerPlugin(),
@@ -328,7 +476,9 @@ module.exports = function (options) {
        * Plugin: CommonsChunkPlugin
        * Description: Shares common code between the pages.
        * It identifies common modules and put them into a commons chunk.
-       *
+       * 插件：CommonsChunkPlugin
+         说明：共享页面之间的通用代码。
+         它识别常见的模块并将它们放入公共块中。
        * See: https://webpack.github.io/docs/list-of-plugins.html#commonschunkplugin
        * See: https://github.com/webpack/docs/wiki/optimization#multi-page-app
        */
@@ -337,12 +487,14 @@ module.exports = function (options) {
         chunks: ['polyfills']
       }),
       // This enables tree shaking of the vendor modules
+      //这使得供应商模块的树状抖动
       new CommonsChunkPlugin({
         name: 'vendor',
         chunks: ['main'],
         minChunks: module => /node_modules/.test(module.resource)
       }),
       // Specify the correct order the scripts will be injected in
+      //指定脚本将被注入的正确顺序
       new CommonsChunkPlugin({
         name: ['polyfills', 'vendor'].reverse()
       }),
@@ -350,16 +502,19 @@ module.exports = function (options) {
       /**
        * Plugin: ContextReplacementPlugin
        * Description: Provides context to Angular's use of System.import
-       *
+       * 插件：ContextReplacementPlugin
+       * 说明：提供angular使用System.import的上下文
        * See: https://webpack.github.io/docs/list-of-plugins.html#contextreplacementplugin
        * See: https://github.com/angular/angular/issues/11580
        */
       new ContextReplacementPlugin(
         // The (\\|\/) piece accounts for path separators in *nix and Windows
         /angular(\\|\/)core(\\|\/)src(\\|\/)linker/,
+        //【这里需要配置】
         helpers.root('src'), // location of your src
         {
           // your Angular Async Route paths relative to this root directory
+          //您的Angular Async Route路径相对于此根目录
         }
       ),
 
@@ -368,10 +523,11 @@ module.exports = function (options) {
        * Description: Copy files and directories in webpack.
        *
        * Copies project static assets.
-       *
+       * 复制webpack中的文件和目录。 复制项目静态资产。
        * See: https://www.npmjs.com/package/copy-webpack-plugin
        */
       new CopyWebpackPlugin([
+      //【这里需要配置，注意这里assets目录下包括很多的东西】
         { from: 'src/assets', to: 'assets' },
         { from: 'src/meta'}
       ]),
@@ -382,7 +538,9 @@ module.exports = function (options) {
        * Description: Simplifies creation of HTML files to serve your webpack bundles.
        * This is especially useful for webpack bundles that include a hash in the filename
        * which changes every compilation.
-       *
+       * 插件：HtmlWebpackPlugin
+         说明：简化HTML文件的创建，为您的Webpack捆绑提供服务。
+         这对于包含更改每个编译的文件名中的哈希的webpack bundle尤其有用。
        * See: https://github.com/ampedandwired/html-webpack-plugin
        */
       new HtmlWebpackPlugin({
@@ -397,7 +555,9 @@ module.exports = function (options) {
        * Plugin: ScriptExtHtmlWebpackPlugin
        * Description: Enhances html-webpack-plugin functionality
        * with different deployment options for your scripts including:
-       *
+       * 插件：ScriptExtHtmlWebpackPlugin
+         说明：增强html-webpack-plugin功能
+         为您的脚本提供不同的部署选项，包括：
        * See: https://github.com/numical/script-ext-html-webpack-plugin
        */
       new ScriptExtHtmlWebpackPlugin({
@@ -425,6 +585,21 @@ module.exports = function (options) {
        *  <%= webpackConfig.htmlElements.headTags %>
        *
        * Dependencies: HtmlWebpackPlugin
+       插件：HtmlElementsPlugin
+          说明：根据javascript地图生成html标签。
+          如果在webpack输出配置中设置了一个publicPath，它将被自动添加到
+          href属性，可以通过添加“= href”：false属性来禁用该属性。
+          您也可以通过设置“= attName”将其设置为其他属性：true。
+          提供的配置是位置（键）和元素定义对象（值）之间的映射
+          然后将位置（键）导出到webpack中的htmlElements属性下的模板
+          例：
+           添加此插件配置
+           新的HtmlElementsPlugin（{
+             headTags：{...}
+           }）
+           意味着我们可以在模板中使用它：
+           <％= webpackConfig.htmlElements.headTags％>
+          依赖关系：HtmlWebpackPlugin
        */
       new HtmlElementsPlugin({
         headTags: require('./head-config.common')
@@ -432,7 +607,7 @@ module.exports = function (options) {
 
       /**
        * Plugin LoaderOptionsPlugin (experimental)
-       *
+       * 插件LoaderOptionsPlugin（实验）
        * See: https://gist.github.com/sokra/27b24881210b56bbaff7
        */
       new LoaderOptionsPlugin({}),
@@ -470,7 +645,8 @@ module.exports = function (options) {
     /*
      * Include polyfills or mocks for various node stuff
      * Description: Node configuration
-     *
+     * 包括用于各种node的聚合物或模拟物
+       说明：node配置
      * See: https://webpack.github.io/docs/configuration.html#node
      */
     node: {
