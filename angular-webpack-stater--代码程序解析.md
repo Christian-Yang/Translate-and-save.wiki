@@ -662,3 +662,296 @@ Optional. Defaults to the current directory.Path where to save the created JSON 
 }
 
 ```
+
+```
+
+/**
+ * @author: @AngularClass
+ */
+
+const helpers = require('./helpers');
+/*
+ used to merge webpack configs
+ 用于合并webpack配置
+*/
+const webpackMerge = require('webpack-merge'); 
+const webpackMergeDll = webpackMerge.strategy({plugins: 'replace'});
+// the settings that are common to prod and dev  prod和dev公用的东西
+const commonConfig = require('./webpack.common.js'); 
+
+
+/**
+ * Webpack Plugins
+ */
+const AddAssetHtmlPlugin = require('add-asset-html-webpack-plugin');
+const DefinePlugin = require('webpack/lib/DefinePlugin');
+const NamedModulesPlugin = require('webpack/lib/NamedModulesPlugin');
+const LoaderOptionsPlugin = require('webpack/lib/LoaderOptionsPlugin');
+
+/**
+ * Webpack Constants
+ */
+ //传递'development'参数，这样就知道是开发模式
+const ENV = process.env.ENV = process.env.NODE_ENV = 'development';
+//设置ip
+const HOST = process.env.HOST || 'localhost';
+//设置端口
+const PORT = process.env.PORT || 3000;
+//启动热模块替换
+const HMR = helpers.hasProcessFlag('hot');
+const METADATA = webpackMerge(commonConfig({env: ENV}).metadata, {
+  host: HOST,
+  port: PORT,
+  ENV: ENV,
+  HMR: HMR
+});
+
+/*
+一个用于将软件包组捆绑为DLL的Webpack插件
+Webpack的一个插件，使用Webpack的DllPlugin和DllReferencePlugin作为构建过程的一部分来创建捆绑包配置。
+该插件将监视软件包中的更改并相应地重新构建软件包。
+https://github.com/shlomiassaf/webpack-dll-bundles-plugin
+*/
+const DllBundlesPlugin = require('webpack-dll-bundles-plugin').DllBundlesPlugin;
+
+/**
+ * Webpack configuration
+ *
+ * See: http://webpack.github.io/docs/configuration.html#cli
+ */
+module.exports = function (options) {
+  return webpackMerge(commonConfig({env: ENV}), {
+
+    /**
+     * Developer tool to enhance debugging
+     *
+     * See: http://webpack.github.io/docs/configuration.html#devtool
+     * See: https://github.com/webpack/docs/wiki/build-performance#sourcemaps
+     */
+    devtool: 'cheap-module-source-map',
+
+    /**
+     * Options affecting the output of the compilation.
+     *
+     * See: http://webpack.github.io/docs/configuration.html#output
+     */
+    output: {
+
+      /**
+       * The output directory as absolute path (required).
+       *
+       * See: http://webpack.github.io/docs/configuration.html#output-path
+       */
+      path: helpers.root('dist'),
+
+      /**
+       * Specifies the name of each output file on disk.
+       * IMPORTANT: You must not specify an absolute path here!
+       *
+       * See: http://webpack.github.io/docs/configuration.html#output-filename
+       */
+      filename: '[name].bundle.js',
+
+      /**
+       * The filename of the SourceMaps for the JavaScript files.
+       * They are inside the output.path directory.
+       *
+       * See: http://webpack.github.io/docs/configuration.html#output-sourcemapfilename
+       */
+      sourceMapFilename: '[file].map',
+
+      /** The filename of non-entry chunks as relative path
+       * inside the output.path directory.
+       *
+       * See: http://webpack.github.io/docs/configuration.html#output-chunkfilename
+       */
+      chunkFilename: '[id].chunk.js',
+
+      library: 'ac_[name]',
+      libraryTarget: 'var',
+    },
+
+    module: {
+
+      rules: [
+       {
+         test: /\.ts$/,
+         use: [
+           {
+             loader: 'tslint-loader',
+             options: {
+               configFile: 'tslint.json'
+             }
+           }
+         ],
+         exclude: [/\.(spec|e2e)\.ts$/]
+       },
+
+        /*
+         * css loader support for *.css files (styles directory only)
+         * Loads external css styles into the DOM, supports HMR
+         *
+         */
+        {
+          test: /\.css$/,
+          use: ['style-loader', 'css-loader'],
+          include: [helpers.root('src', 'styles')]
+        },
+
+        /*
+         * sass loader support for *.scss files (styles directory only)
+         * Loads external sass styles into the DOM, supports HMR
+         *
+         */
+        {
+          test: /\.scss$/,
+          use: ['style-loader', 'css-loader', 'sass-loader'],
+          include: [helpers.root('src', 'styles')]
+        },
+
+      ]
+
+    },
+
+    plugins: [
+
+      /**
+       * Plugin: DefinePlugin
+       * Description: Define free variables.
+       * Useful for having development builds with debug logging or adding global constants.
+       *
+       * Environment helpers
+       *
+       * See: https://webpack.github.io/docs/list-of-plugins.html#defineplugin
+       */
+      // NOTE: when adding more properties, make sure you include them in custom-typings.d.ts
+      new DefinePlugin({
+        'ENV': JSON.stringify(METADATA.ENV),
+        'HMR': METADATA.HMR,
+        'process.env': {
+          'ENV': JSON.stringify(METADATA.ENV),
+          'NODE_ENV': JSON.stringify(METADATA.ENV),
+          'HMR': METADATA.HMR,
+        }
+      }),
+
+      new DllBundlesPlugin({
+        bundles: {
+          polyfills: [
+            'core-js',
+            {
+              name: 'zone.js',
+              path: 'zone.js/dist/zone.js'
+            },
+            {
+              name: 'zone.js',
+              path: 'zone.js/dist/long-stack-trace-zone.js'
+            },
+          ],
+          vendor: [
+            '@angular/platform-browser',
+            '@angular/platform-browser-dynamic',
+            '@angular/core',
+            '@angular/common',
+            '@angular/forms',
+            '@angular/http',
+            '@angular/router',
+            '@angularclass/hmr',
+            'rxjs',
+          ]
+        },
+        dllDir: helpers.root('dll'),
+        webpackConfig: webpackMergeDll(commonConfig({env: ENV}), {
+          devtool: 'cheap-module-source-map',
+          plugins: []
+        })
+      }),
+
+      /**
+       * Plugin: AddAssetHtmlPlugin
+       * Description: Adds the given JS or CSS file to the files
+       * Webpack knows about, and put it into the list of assets
+       * html-webpack-plugin injects into the generated html.
+       * 插件：AddAssetHtmlPlugin
+        说明：将给定的JS或CSS文件添加到文件中
+        Webpack了解并将其放入资产清单中
+        html-webpack-plugin注入生成的html。
+        请参阅：https：//github.com/SimenB/add-asset-html-webpack-plugin
+       * See: https://github.com/SimenB/add-asset-html-webpack-plugin
+       */
+       /*https://github.com/shlomiassaf/webpack-dll-bundles-plugin
+        注意 上一行的git上有我们通过48行代码：
+        const DllBundlesPlugin = require('webpack-dll-bundles-plugin').DllBundlesPlugin;
+        让js可以向Dll一样，那么怎么样使用这个dll还在48行代码的插件，那个页面上就有
+       */
+      new AddAssetHtmlPlugin([
+        { filepath: helpers.root(`dll/${DllBundlesPlugin.resolveFile('polyfills')}`) },
+        { filepath: helpers.root(`dll/${DllBundlesPlugin.resolveFile('vendor')}`) }
+      ]),
+
+      /**
+       * Plugin: NamedModulesPlugin (experimental)
+       * Description: Uses file names as module name.
+       *
+       * See: https://github.com/webpack/webpack/commit/a04ffb928365b19feb75087c63f13cadfc08e1eb
+        new NamedModulesPlugin(),
+        插件：NamedModulesPlugin（实验）
+        说明：使用文件名作为模块名称。
+        请参阅：https：//github.com/webpack/webpack/commit/a04ffb928365b19feb75087c63f13cadfc08e1eb
+        新的NamedModulesPlugin（），
+        插件LoaderOptionsPlugin（实验）
+        请参阅：https：//gist.github.com/sokra/27b24881210b56bbaff7
+       * Plugin LoaderOptionsPlugin (experimental)
+       * See: https://gist.github.com/sokra/27b24881210b56bbaff7
+       */
+      new LoaderOptionsPlugin({
+        debug: true,
+        options: {
+
+        }
+      }),
+
+    ],
+
+    /**
+     * Webpack Development Server configuration
+     * Description: The webpack-dev-server is a little node.js Express server.
+     * The server emits information about the compilation state to the client,
+     * which reacts to those events.
+     Webpack开发服务器配置
+     说明：webpack-dev-server是一个小的node.js Express服务器。
+     服务器向客户端发送有关编译状态的信息，
+     它们对这些事件做出了反应。
+     请参阅：https：//webpack.github.io/docs/webpack-dev-server.html
+     * See: https://webpack.github.io/docs/webpack-dev-server.html
+     */
+    devServer: {
+      port: METADATA.port,
+      host: METADATA.host,
+      //如果历史回退之后找不到页面那么就显示404
+      historyApiFallback: true,
+      watchOptions: {
+        aggregateTimeout: 300,
+        poll: 1000
+      }
+    },
+
+    /*
+     * Include polyfills or mocks for various node stuff
+     * Description: Node configuration
+     * 全局配置node
+     * See: https://webpack.github.io/docs/configuration.html#node
+     */
+    node: {
+      global: true,
+      crypto: 'empty',
+      process: true,
+      module: false,
+      clearImmediate: false,
+      setImmediate: false
+    }
+
+  });
+}
+
+```
