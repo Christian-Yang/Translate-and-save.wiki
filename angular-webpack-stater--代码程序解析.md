@@ -9,8 +9,140 @@
 Polyfilla是一个英国产品,在美国称之为Spackling Paste(译者注:刮墙的,在中国称为腻子).记住这一点就行:把旧的浏览器想象成为一面有了裂缝的墙.这些[polyfills]会帮助我们把这面墙的裂缝抹平,还我们一个更好的光滑的墙壁(浏览器)<br/>
 Paul Irish发布过一个Polyfills的总结页面“HTML5 Cross Browser Polyfills”.es5-shim是一个shim(而不是polyfill)的例子,它在ECMAScript 3的引擎上实现了ECMAScript 5的新特性,而且在Node.js上和在浏览器上有完全相同的表现(译者注:因为它能在Node.js上使用,不光浏览器上,所以它不是polyfill).<br/>
 
+//html-elements-plugin/index.js
+```
+//html-elements-plugin/index.js
+function HtmlElementsPlugin(locations) {
+  this.locations = locations;
+}
+
+HtmlElementsPlugin.prototype.apply = function(compiler) {
+  var self = this;
+  compiler.plugin('compilation', function(compilation) {
+    compilation.options.htmlElements = compilation.options.htmlElements || {};
+
+    compilation.plugin('html-webpack-plugin-before-html-generation', function(htmlPluginData, callback) {
+      const locations = self.locations;
+
+      if (locations) {
+        const publicPath = htmlPluginData.assets.publicPath;
+
+        Object.getOwnPropertyNames(locations).forEach(function(loc) {
+          compilation.options.htmlElements[loc] = getHtmlElementString(locations[loc], publicPath);
+        });
+      }
+      callback(null, htmlPluginData);
+    });
+  });
+};
+
+const RE_ENDS_WITH_BS = /\/$/;
+
+/**
+ * Create an HTML tag with attributes from a map.
+ *
+ * Example:
+ * createTag('link', { rel: "manifest", href: "/assets/manifest.json" })
+ * // <link rel="manifest" href="/assets/manifest.json">
+ * @param tagName The name of the tag
+ * @param attrMap A Map of attribute names (keys) and their values.
+ * @param publicPath a path to add to eh start of static asset url
+ * @returns {string}
+ *使用地图中的属性创建一个HTML标签。
+ *
+ *示例：
+ * createTag（'link'，{rel：“manifest”，href：“/assets/manifest.json”}）
+ * // <link rel =“manifest”href =“/ assets / manifest.json”>
+ * @param tagName标签的名称
+ * @param attrMap属性名称（键）及其值的映射。
+ * @param publicPath将静态资源网址添加到eh开头的路径
+ * @returns {string}
+ 
+ 这个函数的作用就是：输入createTag('link', { rel: "manifest", href: "/assets/manifest.json" })返回
+ <link rel="manifest" href="/assets/manifest.json">
+
+ 如果给publicPath传递参数，比如传递"sssssss"，那么最终形成的路径就会改变，变成在/assets前面加上"sssssss"
+C:\nodework>node yang.js
+<link rel="manifest" href="sssssss/assets/manifest.json">
+
+C:\nodework>node yang.js
+<link rel="manifest" href="/assets/manifest.json">
+*/
+function createTag(tagName, attrMap, publicPath) {
+  publicPath = publicPath || '';
+
+  // add trailing slash if we have a publicPath and it doesn't have one.
+  if (publicPath && !RE_ENDS_WITH_BS.test(publicPath)) {
+    publicPath += '/';
+  }
+
+  const attributes = Object.getOwnPropertyNames(attrMap)
+    .filter(function(name) { return name[0] !== '='; } )
+    .map(function(name) {
+      var value = attrMap[name];
+
+      if (publicPath) {
+        // check if we have explicit instruction, use it if so (e.g: =herf: false)
+        // if no instruction, use public path if it's href attribute.
+        const usePublicPath = attrMap.hasOwnProperty('=' + name) ? !!attrMap['=' + name] : name === 'href';
+
+        if (usePublicPath) {
+          // remove a starting trailing slash if the value has one so we wont have //
+          value = publicPath + (value[0] === '/' ? value.substr(1) : value);
+        }
+      }
+
+      return `${name}="${value}"`;
+    });
+
+  const closingTag = tagName === 'script' ? '</script>' : '';
+
+  return `<${tagName} ${attributes.join(' ')}>${closingTag}`;
+}
+
+/**
+ * Returns a string representing all html elements defined in a data source.
+ *
+ * Example:
+ *
+ *    const ds = {
+ *      link: [
+ *        { rel: "apple-touch-icon", sizes: "57x57", href: "/assets/icon/apple-icon-57x57.png" }
+ *      ],
+ *      meta: [
+ *        { name: "msapplication-TileColor", content: "#00bcd4" }
+ *      ]
+ *    }
+ *
+ * getHtmlElementString(ds);
+ * // "<link rel="apple-touch-icon" sizes="57x57" href="/assets/icon/apple-icon-57x57.png">"
+ *    "<meta name="msapplication-TileColor" content="#00bcd4">"
+ *
+ * @returns {string}
+ * 这个函数的作用就是输入一个ds这样的东西返回
+ * <link rel="apple-touch-icon" sizes="57x57" href="/assets/icon/apple-icon-57x57.png">
+ * <meta name="msapplication-TileColor" content="#00bcd4">
+ */
+function getHtmlElementString(dataSource, publicPath) {
+  return Object.getOwnPropertyNames(dataSource)
+    .map(function(name) {
+      if (Array.isArray(dataSource[name])) {
+        return dataSource[name].map(function(attrs) { return createTag(name, attrs, publicPath); } );
+      } else {
+        return [ createTag(name, dataSource[name], publicPath) ];
+      }
+    })
+    .reduce(function(arr, curr) {
+      return arr.concat(curr);
+    }, [])
+    .join('\n\t');
+}
+module.exports = HtmlElementsPlugin;
+
+```
 
 //helpers.js
+
 ```
 
 //helpers.js
@@ -460,10 +592,10 @@ module.exports = function (options) {
          *
          * See: https://github.com/webpack/raw-loader
          *原始loader支持* .html
-         *将文件内容作为字符串返回
-         *
-         *请参阅：https：//github.com/webpack/raw-loader
-         */
+         *将文件内容作为字符串返回
+         *
+         *请参阅：https：//github.com/webpack/raw-loader
+         */
         {
           test: /\.html$/,
           use: 'raw-loader',
@@ -727,7 +859,7 @@ If newContentResource is a function,it is expected to overwrite the 'request' at
 
 //webpack.dev.js
 ```
-
+//webpack.dev.js
 /**
  * @author: @AngularClass
  */
@@ -1081,13 +1213,12 @@ webpackMerge这里合并了两个function对象，一个是commonConfig({env:ENV
 
   });
 }
-
-
 ```
 
 //webpack.prod.js
 
 ```
+
 
 /**
  * @author: @AngularClass
@@ -1118,12 +1249,91 @@ extract-text-webpack-plugin该插件的主要是为了抽离css样式,
 http://www.cnblogs.com/dyx-wx/p/6529447.html
 */
 const ExtractTextPlugin = require('extract-text-webpack-plugin');
+/*
+IgnorePlugin
+new webpack.IgnorePlugin(requestRegExp, [contextRegExp])
+Don’t generate modules for requests matching the provided RegExp.
+【requestRegExp】 A RegExp to test the request against.
+【contextRegExp】 (optional) A RegExp to test the context (directory) against.
+
+IgnorePlugin
+新的webpack.IgnorePlugin（requestRegExp，[contextRegExp]）
+如果请求匹配requestRegExp这个正则表达式，那么不要产生模块
+
+【requestRegExp】一个RegExp来测试请求。
+【contextRegExp】（可选）用于测试上下文（目录）的RegExp。
+*/
 const IgnorePlugin = require('webpack/lib/IgnorePlugin');
+/*
+loader-options-plugin 和其他插件不同。它的用途是帮助人们从 webpack 1 迁移至 webpack 2。
+在 webpack 2 中对 webpack.config.js 的结构要求变得更加严格；不再开放扩展给其他的加载器/插件。
+webpack 2 推荐的使用方式是直接传递 options 给加载器/插件。换句话说，配置选项将不是全局/共享的。
+不过，在某个加载器升级为依靠直接传递给它的配置选项运行之前，可以使用 loader-options-plugin 来抹平差异。
+你可以通过这个插件配置全局/共享的加载器配置，使所有的加载器都能收到这些配置。
+在将来这个插件可能会被移除。
+http://www.css88.com/doc/webpack2/plugins/loader-options-plugin/
+这个插件的意思就是，webpack1是支持配置选项是全局/共享的，也就是说你在全局配置了一个
+东西，这个东西对每个插件或者加载器都有效。但是在webpack2中为了结构的严格，不在支持
+全局配置了。但是为了达到能全局配置的效果，那么就可以使用这个插件。这样这个插件配置的
+每个项目，就可以在每个加载器或者插件中都有效。
+*/
 const LoaderOptionsPlugin = require('webpack/lib/LoaderOptionsPlugin');
+/*
+http://www.css88.com/doc/webpack2/plugins/normal-module-replacement-plugin/
+ NormalModuleReplacementPlugin 是 webpack 一个内置插件。
+ NormalModuleReplacementPlugin允许您将与resourceRegExp匹配的资源替换为newResource。
+ 如果newResource是相对的，它相对于先前的资源被解析。
+ 如果newResource是一个函数，则期望覆盖所提供的资源的请求属性。
+ 这对于允许构建之间的不同行为是有用的。
+ 在构建开发环境时更换特定模块（了解更多）。
+ 如果说你有一个配置文件some/path/config.development.module.js
+ 和一个特殊的版本生产在some/path/config.production.module.js
+只需在构建生产时添加以下插件：
+new webpack.NormalModuleReplacementPlugin(
+【注意下面的路径被进行转义字符替换之后，就变成了/some/path/config.development.js/】
+  /some\/path\/config\.development\.js/,  
+  './config.production.js'
+);
+所以这个插件的意思就是把/some/path/config.development.js/替换成为'./config.production.js'
+*/
 const NormalModuleReplacementPlugin = require('webpack/lib/NormalModuleReplacementPlugin');
+/*
+  ProvidePlugin 可以让变量直接在模块里加载而不需要使用 require 等方法。
+  所以我们可以预先定义一些模块根据不同的环境装载不同的模块：
+
+//development.js
+module.exports = { baseUrl: 'http://dev.api.xx.com' };
+//production.js
+module.exports = { baseUrl: 'http://api.xx.com' };
+//test.js
+module.exports = { baseUrl: 'http://test.api.xx.com' };
+//webpack.config.js
+var webpack = require("webpack");
+module.exports = {
+  entry: "main.js",
+  output: {path: "./", filename: "bundle.js"},
+  plugins: [
+    new webpack.ProvidePlugin({
+      ENV: "./env/"+ (process.env.NODE_ENV || "development")
+    })
+  ]
+};
+然后我们在环境变量中定义 NODE_ENV 变量帮助 node 识别环境，例如：
+
+//Windows
+set NODE_ENV=test 
+//Linux or OSX
+export NODE_ENV=test
+这样在 webpack 编译的时候就能判别出是 test 环境使用 test 的环境变量了，我们直接在代码中使用 ENV.baseUrl 即可。
+  http://www.tuicool.com/articles/nMf6Vv7
+
+webpack提供一个插件 把一个全局变量插入到所有的代码中，在config.js里面配置
+  https://zhuanlan.zhihu.com/p/20397902?columnSlug=FrontendMagazine
+*/
 const ProvidePlugin = require('webpack/lib/ProvidePlugin');
 /*
 https://segmentfault.com/a/1190000003506497
+丑化js
 */
 const UglifyJsPlugin = require('webpack/lib/optimize/UglifyJsPlugin');
 /*
@@ -1142,7 +1352,18 @@ const OptimizeJsPlugin = require('optimize-js-plugin');
 /**
  * Webpack Constants
  */
+ /*
+    process.env属性返回一个包含用户环境的对象。也就是说用户的环境变量。
+    这个东西是可以往里面添加东西，比如我可以写process.env.yang="yang"
+    那么环境变量里面就添加了一个key=yang;value="yang"
+    那么下面的代码的意思是：给process.env中添加NODE_ENV和ENV这两个环境变量
+    并且赋值'production'。
+ */
 const ENV = process.env.NODE_ENV = process.env.ENV = 'production';
+/*
+ 下面的意思是如果有环境变量process.env.HOST那么就使用这个，否则使用localhost
+             如果有process.env.PORT那么就使用这个变量，否则就使用8080
+*/
 const HOST = process.env.HOST || 'localhost';
 const PORT = process.env.PORT || 8080;
 const METADATA = webpackMerge(commonConfig({
@@ -1186,7 +1407,7 @@ module.exports = function (env) {
        * Specifies the name of each output file on disk.
        * IMPORTANT: You must not specify an absolute path here!
        * 指定磁盘上每个输出文件的名称。
-       * 重要：您不能在此指定绝对路径！
+       * 重要：您不能在此指定绝对路径！
        * See: http://webpack.github.io/docs/configuration.html#output-filename
        */
       filename: '[name].[chunkhash].bundle.js',
@@ -1195,7 +1416,7 @@ module.exports = function (env) {
        * The filename of the SourceMaps for the JavaScript files.
        * They are inside the output.path directory.
        * JavaScript文件的SourceMaps的文件名。
-       *  它们位于output.path目录中。
+       *  它们位于output.path目录中。
        * See: http://webpack.github.io/docs/configuration.html#output-sourcemapfilename
        */
       sourceMapFilename: '[name].[chunkhash].bundle.map',
@@ -1295,8 +1516,8 @@ module.exports = function (env) {
        * Description: Define free variables.
        * Useful for having development builds with debug logging or adding global constants.
        *插件：DefinePlugin
-       *说明：定义自由变量。
-       *对于通过调试日志记录或添加全局常量进行开发构建非常有用。
+       *说明：定义自由变量。
+       *对于通过调试日志记录或添加全局常量进行开发构建非常有用。
        * Environment helpers
        *
        * See: https://webpack.github.io/docs/list-of-plugins.html#defineplugin
@@ -1318,7 +1539,7 @@ module.exports = function (env) {
        * Description: Minimize all JavaScript output of chunks.
        * Loaders are switched into minimizing mode.
        * 说明：最小化所有JavaScript输出的块。
-         Loaders切换到最小化模式。
+         Loaders切换到最小化模式。
        * See: https://webpack.github.io/docs/list-of-plugins.html#uglifyjsplugin
        */
        //注意：调试prod builds取消注释//调试行和注释// prod行
@@ -1365,7 +1586,7 @@ module.exports = function (env) {
        * Plugin: NormalModuleReplacementPlugin
        * Description: Replace resources that matches resourceRegExp with newResource
        * 插件：NormalModuleReplacementPlugin
-       * 说明：将resourceRegExp匹配的资源替换为newResource
+       * 说明：将resourceRegExp匹配的资源替换为newResource
        * See: http://webpack.github.io/docs/list-of-plugins.html#normalmodulereplacementplugin
        */
 
@@ -1484,144 +1705,5 @@ module.exports = function (env) {
   });
 }
 
-
 ```
-
-
-//html-elements-plugin/index.js
-
-```
-
-
-function HtmlElementsPlugin(locations) {
-  this.locations = locations;
-}
-
-HtmlElementsPlugin.prototype.apply = function(compiler) {
-  var self = this;
-  compiler.plugin('compilation', function(compilation) {
-    compilation.options.htmlElements = compilation.options.htmlElements || {};
-
-    compilation.plugin('html-webpack-plugin-before-html-generation', function(htmlPluginData, callback) {
-      const locations = self.locations;
-
-      if (locations) {
-        const publicPath = htmlPluginData.assets.publicPath;
-
-        Object.getOwnPropertyNames(locations).forEach(function(loc) {
-          compilation.options.htmlElements[loc] = getHtmlElementString(locations[loc], publicPath);
-        });
-      }
-      callback(null, htmlPluginData);
-    });
-  });
-};
-
-const RE_ENDS_WITH_BS = /\/$/;
-
-/**
- * Create an HTML tag with attributes from a map.
- *
- * Example:
- * createTag('link', { rel: "manifest", href: "/assets/manifest.json" })
- * // <link rel="manifest" href="/assets/manifest.json">
- * @param tagName The name of the tag
- * @param attrMap A Map of attribute names (keys) and their values.
- * @param publicPath a path to add to eh start of static asset url
- * @returns {string}
- *使用地图中的属性创建一个HTML标签。
- *
- *示例：
- * createTag（'link'，{rel：“manifest”，href：“/assets/manifest.json”}）
- * // <link rel =“manifest”href =“/ assets / manifest.json”>
- * @param tagName标签的名称
- * @param attrMap属性名称（键）及其值的映射。
- * @param publicPath将静态资源网址添加到eh开头的路径
- * @returns {string}
- 
- 这个函数的作用就是：输入createTag('link', { rel: "manifest", href: "/assets/manifest.json" })返回
- <link rel="manifest" href="/assets/manifest.json">
-
- 如果给publicPath传递参数，比如传递"sssssss"，那么最终形成的路径就会改变，变成在/assets前面加上"sssssss"
-C:\nodework>node yang.js
-<link rel="manifest" href="sssssss/assets/manifest.json">
-
-C:\nodework>node yang.js
-<link rel="manifest" href="/assets/manifest.json">
-*/
-function createTag(tagName, attrMap, publicPath) {
-  publicPath = publicPath || '';
-
-  // add trailing slash if we have a publicPath and it doesn't have one.
-  if (publicPath && !RE_ENDS_WITH_BS.test(publicPath)) {
-    publicPath += '/';
-  }
-
-  const attributes = Object.getOwnPropertyNames(attrMap)
-    .filter(function(name) { return name[0] !== '='; } )
-    .map(function(name) {
-      var value = attrMap[name];
-
-      if (publicPath) {
-        // check if we have explicit instruction, use it if so (e.g: =herf: false)
-        // if no instruction, use public path if it's href attribute.
-        const usePublicPath = attrMap.hasOwnProperty('=' + name) ? !!attrMap['=' + name] : name === 'href';
-
-        if (usePublicPath) {
-          // remove a starting trailing slash if the value has one so we wont have //
-          value = publicPath + (value[0] === '/' ? value.substr(1) : value);
-        }
-      }
-
-      return `${name}="${value}"`;
-    });
-
-  const closingTag = tagName === 'script' ? '</script>' : '';
-
-  return `<${tagName} ${attributes.join(' ')}>${closingTag}`;
-}
-
-/**
- * Returns a string representing all html elements defined in a data source.
- *
- * Example:
- *
- *    const ds = {
- *      link: [
- *        { rel: "apple-touch-icon", sizes: "57x57", href: "/assets/icon/apple-icon-57x57.png" }
- *      ],
- *      meta: [
- *        { name: "msapplication-TileColor", content: "#00bcd4" }
- *      ]
- *    }
- *
- * getHtmlElementString(ds);
- * // "<link rel="apple-touch-icon" sizes="57x57" href="/assets/icon/apple-icon-57x57.png">"
- *    "<meta name="msapplication-TileColor" content="#00bcd4">"
- *
- * @returns {string}
- * 这个函数的作用就是输入一个ds这样的东西返回
- * <link rel="apple-touch-icon" sizes="57x57" href="/assets/icon/apple-icon-57x57.png">
- * <meta name="msapplication-TileColor" content="#00bcd4">
- */
-function getHtmlElementString(dataSource, publicPath) {
-  return Object.getOwnPropertyNames(dataSource)
-    .map(function(name) {
-      if (Array.isArray(dataSource[name])) {
-        return dataSource[name].map(function(attrs) { return createTag(name, attrs, publicPath); } );
-      } else {
-        return [ createTag(name, dataSource[name], publicPath) ];
-      }
-    })
-    .reduce(function(arr, curr) {
-      return arr.concat(curr);
-    }, [])
-    .join('\n\t');
-}
-module.exports = HtmlElementsPlugin;
-
-
-
-```
-
 
