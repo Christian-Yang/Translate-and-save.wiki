@@ -118,3 +118,19 @@ First, it sets the currentAddIndex by taking whatever it currently is plus one, 
 中选择一个adItem。<br/>
 After loadComponent() selects an ad, it uses ComponentFactoryResolver to resolve a ComponentFactory for each specific component. The ComponentFactory then creates an instance of each component.<br/>
 在loadComponent（）选择一个广告之后，它使用ComponentFactoryResolver解决每个特定组件的ComponentFactory。 然后，ComponentFactory创建每个组件的一个实例。<br/>
+Next, you're targeting the viewContainerRef that exists on this specific instance of the component. How do you know it's this specific instance? Because it's referring to adHost and adHost is the directive you set up earlier to tell Angular where to insert dynamic components.<br/>
+接下来，您将针对组件的此特定实例上存在的viewContainerRef。 你怎么知道这个具体的例子？ 因为它是指adHost和adHost是您早先设置的指令，以指示Angular在哪里插入动态组件。<br/>
+As you may recall, AdDirective injects ViewContainerRef into its constructor. This is how the directive accesses the element that you want to use to host the dynamic component.<br/>
+您可能还记得，AdDirective将ViewContainerRef注入到其构造函数中。 这是指令访问要用于托管动态组件的元素。<br/>
+To add the component to the template, you call createComponent() on ViewContainerRef.<br/>
+要将组件添加到模板中，请在ViewContainerRef上调用createComponent（）。<br/>
+The createComponent() method returns a reference to the loaded component. Use that reference to interact with the component by assigning to its properties or calling its methods.<br/>
+createComponent（）方法返回对加载组件的引用。 使用该引用通过分配给其属性或调用其方法与组件进行交互。<br/>
+SELECTOR REFERENCES选择引用<br/>
+
+Generally, the Angular compiler generates a ComponentFactory for any component referenced in a template. However, there are no selector references in the templates for dynamically loaded components since they load at runtime.<br/>
+通常，Angular编译器为模板中引用的任何组件生成一个ComponentFactory。 但是，动态加载组件的模板中没有选择器引用，因为它们在运行时加载。
+To ensure that the compiler still generates a factory, add dynamically loaded components to the NgModule's entryComponents array:<br/>
+为了确保编译器仍然生成工厂，将动态加载的组件添加到NgModule的entryComponents数组中：
+
+
