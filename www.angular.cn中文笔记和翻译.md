@@ -106,3 +106,13 @@ export class AdBannerComponent implements AfterViewInit, OnDestroy {
   }
 }
 ```
+The loadComponent() method is doing a lot of the heavy lifting here. Take it step by step. First, it picks an ad.
+<br/>
+loadComponent（）方法在这里做了很多重的工作。 一步步走。 首先，它选择一个广告。<br/>
+How loadComponent() chooses an ad<br/>
+loadComponent（）如何选择一个广告<br/>
+The loadComponent() method chooses an ad using some math.<br/>
+loadComponent（）方法使用一些数学来选择一个广告。<br/>
+First, it sets the currentAddIndex by taking whatever it currently is plus one, dividing that by the length of the AdItem array, and using the remainder as the new currentAddIndex value. Then, it uses that value to select an adItem from the array.<br/>
+首先，它将currentAddIndex通过取其当前加1加上一个，除以AdItem数组的长度，并将余数作为新的currentAddIndex值。 然后，它使用该值从数组
+中选择一个adItem。<br/>
