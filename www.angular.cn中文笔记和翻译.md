@@ -129,7 +129,7 @@ createComponent（）方法返回对加载组件的引用。 使用该引用通�
 SELECTOR REFERENCES选择引用<br/>
 
 Generally, the Angular compiler generates a ComponentFactory for any component referenced in a template. However, there are no selector references in the templates for dynamically loaded components since they load at runtime.<br/>
-通常，Angular编译器为模板中引用的任何组件生成一个ComponentFactory。 但是，动态加载组件的模板中没有选择器引用，因为它们在运行时加载。
+通常，Angular编译器为模板中引用的任何组件生成一个ComponentFactory。 但是，动态加载组件的模板中没有选择器引用，因为它们在运行时加载。<br/>
 To ensure that the compiler still generates a factory, add dynamically loaded components to the NgModule's entryComponents array:<br/>
 为了确保编译器仍然生成工厂，将动态加载的组件添加到NgModule的entryComponents数组中：
 
