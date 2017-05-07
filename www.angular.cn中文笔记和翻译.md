@@ -104,11 +104,5 @@ export class AdBannerComponent implements AfterViewInit, OnDestroy {
     }, 3000);
   }
 }```
-  getAds() {
-    this.interval = setInterval(() => {
-      this.loadComponent();
-    }, 3000);
-  }
-}
-```
+ 
 <br/>
