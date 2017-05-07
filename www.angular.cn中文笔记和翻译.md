@@ -1,0 +1,34 @@
+烹饪宝典：动态组件加载器<br/>
+https://www.angular.cn/docs/ts/latest/cookbook/dynamic-component-loader.html<br/>
+Component templates are not always fixed. An application may need to load new components at runtime.<br/>
+组件模板并不总是固定的。 应用程序可能需要在运行时加载新的组件。<br/>
+This cookbook shows you how to use ComponentFactoryResolver(组件工厂解析器) to add components dynamically.<br/>
+本食谱介绍如何使用ComponentFactoryResolver动态添加组件。<br/>
+
+Dynamic component loading<br/>
+动态组件加载<br/>
+The following example shows how to build a dynamic ad banner.<br/>
+以下示例显示如何构建动态广告横幅。<br/>
+The hero agency is planning an ad campaign with several different ads cycling through the banner. New ad components are added frequently by several different teams. This makes it impractical to use a template with a static component structure.<br/>
+英雄机构正在计划一个广告活动，其中包含几个不同的广告。 新的广告组件经常被几个不同的团队添加。 这使得使用具有静态组件结构的模板变得不切实际。<br/>
+Instead, you need a way to load a new component without a fixed reference to the component in the ad banner's template.<br/>
+相反，您需要一种加载新组件的方法，而无需对广告横幅模板中的组件进行固定的引用。<br/>
+Angular comes with its own API for loading components dynamically.Angular自带了用于动态加载组件的API。<br/>
+The directive
+指令<br/>
+Before you can add components you have to define an anchor point to tell Angular where to insert components.<br/>
+在添加组件之前，必须定义一个定位点，以便指定Angular在哪里插入组件。<br/>
+The ad banner uses a helper directive called AdDirective to mark valid insertion points in the template.<br/>
+广告横幅使用称为AdDirective的辅助程序指令来标记模板中的有效插入点。<br/>
+src/app/ad.directive.ts<br/>
+
+```
+import { Directive, ViewContainerRef } from '@angular/core';
+
+@Directive({
+  selector: '[ad-host]',
+})
+export class AdDirective {
+  constructor(public viewContainerRef: ViewContainerRef) { }
+}
+```
