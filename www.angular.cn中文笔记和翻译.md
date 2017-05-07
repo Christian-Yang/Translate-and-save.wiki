@@ -44,3 +44,14 @@ Most of the ad banner implementation is in ad-banner.component.ts. To keep thing
 大多数广告横幅的执行都在ad-banner.component.ts中。 为了在这个例子中保持简单，HTML在@Component装饰器的模板属性中作为模板字符串。<br/>
 The <ng-template> element is where you apply the directive you just made. To apply the AdDirective, recall the selector from ad.directive.ts, ad-host. Apply that to <ng-template> without the square brackets. Now Angular knows where to dynamically load components.<br/>
 <ng-template>元素是您应用刚刚创建的伪指令的地方。 要应用AdDirective，请从ad.directive.ts，ad-host调用选择器。 将其应用于<ng-template>而不使用方括号。 现在Angular知道在哪里动态加载组件。<br/>
+ad-banner.component.ts文件内容如下：<br/>
+```
+template: `
+            <div class="ad-banner">
+              <h3>Advertisements</h3>
+              <ng-template ad-host></ng-template>
+            </div>
+          `
+
+```
+<br/><ng-template>元素是动态组件的不错选择，因为它不会渲染任何额外的输出。<br/>
