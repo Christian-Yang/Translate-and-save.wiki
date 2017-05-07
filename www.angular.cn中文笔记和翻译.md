@@ -56,3 +56,12 @@ template: `
 ```
 <br/>
 <br/>```&lt;ng-template&gt;```元素是动态组件的不错选择，因为它不会渲染任何额外的输出。<br/>
+Resolving components  解析组件
+Take a closer look at the methods in ad-banner.component.ts.<br/>
+仔细观察ad-banner.component.ts中的方法。<br/>
+AdBannerComponent takes an array of AdItem objects as input, which ultimately comes from AdService. AdItem objects specify the type of component to load and any data to bind to the component.AdService returns the actual ads making up the ad campaign.<br/>
+AdBannerComponent将AdItem对象的数组作为输入，最终来自AdService。 AdItem对象指定要加载的组件类型以及绑定到组件的任何数据.AdService返回构成广告系列的实际广告。<br/>
+Passing an array of components to AdBannerComponent allows for a dynamic list of ads without static elements in the template.<br/>
+将一组组件传递到AdBannerComponent允许在模板中的静态元素的动态列表。<br/>
+With its getAds() method, AdBannerComponent cycles through the array of AdItems and loads a new component every 3 seconds by calling loadComponent().<br/>
+使用其getAds（）方法，AdBannerComponent循环遍历AdItem数组，并通过调用loadComponent（）每3秒加载一个新的组件。<br/>
