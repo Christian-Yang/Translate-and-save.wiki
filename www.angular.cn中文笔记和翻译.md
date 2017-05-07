@@ -36,4 +36,11 @@ export class AdDirective {
 AdDirective injects ViewContainerRef to gain access to the view container of the element that will host the dynamically added component.<br/>
 AdDirective注入ViewContainerRef以访问将承载动态添加的组件的元素的视图容器。<br/>
 In the @Directive decorator, notice the selector name, ad-host; that's what you use to apply the directive to the element. The next section shows you how.<br/>
-在@Directive装饰器中，注意选择器名称，ad-host; 这是您将元素应用于该元素的方法。 下一节将向您展示如何。
+在@Directive装饰器中，注意选择器名称，ad-host; 这是您将元素应用于该元素的方法。 下一节将向您展示如何。<br/>
+
+Loading components
+加载组件<br/>
+Most of the ad banner implementation is in ad-banner.component.ts. To keep things simple in this example, the HTML is in the @Component decorator's template property as a template string.<br/>
+大多数广告横幅的执行都在ad-banner.component.ts中。 为了在这个例子中保持简单，HTML在@Component装饰器的模板属性中作为模板字符串。<br/>
+The <ng-template> element is where you apply the directive you just made. To apply the AdDirective, recall the selector from ad.directive.ts, ad-host. Apply that to <ng-template> without the square brackets. Now Angular knows where to dynamically load components.<br/>
+<ng-template>元素是您应用刚刚创建的伪指令的地方。 要应用AdDirective，请从ad.directive.ts，ad-host调用选择器。 将其应用于<ng-template>而不使用方括号。 现在Angular知道在哪里动态加载组件。<br/>
