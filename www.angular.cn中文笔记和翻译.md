@@ -116,3 +116,5 @@ loadComponent（）方法使用一些数学来选择一个广告。<br/>
 First, it sets the currentAddIndex by taking whatever it currently is plus one, dividing that by the length of the AdItem array, and using the remainder as the new currentAddIndex value. Then, it uses that value to select an adItem from the array.<br/>
 首先，它将currentAddIndex通过取其当前加1加上一个，除以AdItem数组的长度，并将余数作为新的currentAddIndex值。 然后，它使用该值从数组
 中选择一个adItem。<br/>
+After loadComponent() selects an ad, it uses ComponentFactoryResolver to resolve a ComponentFactory for each specific component. The ComponentFactory then creates an instance of each component.<br/>
+在loadComponent（）选择一个广告之后，它使用ComponentFactoryResolver解决每个特定组件的ComponentFactory。 然后，ComponentFactory创建每个组件的一个实例。<br/>
