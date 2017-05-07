@@ -66,6 +66,7 @@ Passing an array of components to AdBannerComponent allows for a dynamic list of
 With its getAds() method, AdBannerComponent cycles through the array of AdItems and loads a new component every 3 seconds by calling loadComponent().<br/>
 使用其getAds（）方法，AdBannerComponent循环遍历AdItem数组，并通过调用loadComponent（）每3秒加载一个新的组件。<br/>
 <br/>ad-banner.component.ts.文件内容如下：<br/>
+
 ```
 export class AdBannerComponent implements AfterViewInit, OnDestroy {
   @Input() ads: AdItem[];
