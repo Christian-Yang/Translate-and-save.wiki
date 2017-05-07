@@ -32,3 +32,8 @@ export class AdDirective {
   constructor(public viewContainerRef: ViewContainerRef) { }
 }
 ```
+<br/>
+AdDirective injects ViewContainerRef to gain access to the view container of the element that will host the dynamically added component.<br/>
+AdDirective注入ViewContainerRef以访问将承载动态添加的组件的元素的视图容器。<br/>
+In the @Directive decorator, notice the selector name, ad-host; that's what you use to apply the directive to the element. The next section shows you how.<br/>
+在@Directive装饰器中，注意选择器名称，ad-host; 这是您将元素应用于该元素的方法。 下一节将向您展示如何。
