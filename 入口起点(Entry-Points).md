@@ -20,6 +20,7 @@ entry 属性的单个入口语法，是下面的简写：<br/>
     entry: {<br/>
         main: './path/to/my/entry/file.js'<br/>
     }<br/>
+的简写
 】<br/>
 ```
 const config = {
