@@ -1,13 +1,13 @@
 输出(Output)<br/>
 EDIT DOCUMENT<br/>
-此选项影响 compilation 对象的输出。output 选项控制 webpack 如何向硬盘写入编译文件。注意，即使可以存在多个入口起点，但只指定一个输出配置。<br/>
+**此选项影响 compilation 对象的输出。**output 选项控制 webpack 如何向硬盘写入编译文件。注意，**即使可以存在多个入口起点，但只指定一个输出配置。**<br/>
 
 用法(Usage)<br/>
-在 webpack 中配置 output 属性的最低要求是，将它的值设置为一个对象，包括以下两点：<br/>
+在 webpack 中配置 **output 属性的最低要求是，将它的值设置为一个对象，包括以下两点**：<br/>
 
-编译文件的文件名(filename)，首选推荐：// main.js || bundle.js || index.js<br/>
+编译文件的**文件名**(filename)，首选推荐：// main.js || bundle.js || index.js<br/>
 
-output.path 对应一个绝对路径，此路径是你希望一次性打包的目录。<br/>
+output.path 对应一个绝对路径，此路径是你希望一次性**打包的目录**。<br/>
 
 webpack.config.js<br/>
 ```
@@ -24,7 +24,7 @@ module.exports = config;
 以下列出可以向 output 属性传入的值。<br/>
 
 output.chunkFilename<br/>
-非入口的 chunk(non-entry chunk) 的文件名，路径相对于 output.path 目录。<br/>
+**非入口的 chunk(non-entry chunk) 的文件名**，路径相对于 output.path 目录。<br/>
 
 [id] 被 chunk 的 id 替换。<br/>
 
@@ -35,7 +35,7 @@ output.chunkFilename<br/>
 [chunkhash] 被 chunk 的 hash 替换。<br/>
 
 output.crossOriginLoading<br/>
-此选项启用跨域加载(cross-origin loading) chunk。<br/>
+此选项**启用跨域加载**(cross-origin loading) chunk。<br/>
 
 可选的值有：<br/>
 
@@ -53,7 +53,7 @@ false - 禁用跨域加载<br/>
 
 参考 开发工具<br/>
 output.devtoolLineToLine<br/>
-所有/指定模块启用行到行映射(line-to-line mapped)模式。行到行映射模式使用一个简单的 SourceMap，即生成资源(generated source)的每一行都映射到原始资源(original source)的同一行。这是一个可做性能优化之处。当你需要更好的性能，并且只要确保输入行(input line)和生成行(generated line)匹配时，才会考虑启用。<br/>
+**所有/指定模块启用行到行映射(line-to-line mapped)模式。**行到行映射模式使用一个简单的 SourceMap，即生成资源(generated source)的每一行都映射到原始资源(original source)的同一行。这是一个可做性能优化之处。当你需要更好的性能，并且只要确保输入行(input line)和生成行(generated line)匹配时，才会考虑启用。<br/>
 
 true 在所有模块启用（不推荐）<br/>
 
@@ -61,7 +61,7 @@ true 在所有模块启用（不推荐）<br/>
 
 默认值：false<br/>
 output.filename<br/>
-指定硬盘每个输出文件的名称。在这里你不能指定为绝对路径！output.path 选项规定了文件被写入硬盘的位置。filename 仅用于命名每个文件。<br/>
+指定硬盘每个输出文件的名称。**在这里你不能指定为绝对路径**！output.path 选项规定了文件被写入硬盘的位置。filename 仅用于命名每个文件。<br/>
 
 单个入口<br/>
 ```
@@ -97,6 +97,7 @@ output.filename<br/>
 ```
 // 写入到硬盘：./build/app.js, ./build/search.js<br/>
 output.hotUpdateChunkFilename<br/>
+【注意这里说的更新是更新文件的名字也就是chunk文件的名字】<br/>
 热更新 chunk(Hot Update Chunk) 的文件名。它们在 output.path 目录中。<br/>
 
 [id] 被 chunk 的 id 替换。<br/>
@@ -105,12 +106,12 @@ output.hotUpdateChunkFilename<br/>
 
 默认值："[id].[hash].hot-update.js"<br/>
 output.hotUpdateFunction<br/>
-webpack 中用于异步加载(async load)热更新(hot update) chunk 的 JSONP 函数。<br/>
+webpack 中用于**异步加载(async load)热更新(hot update) chunk 的 JSONP 函数**。<br/>
 
 默认值："webpackHotUpdate"<br/>
 output.hotUpdateMainFilename<br/>
 热更新主文件(hot update main file)的文件名。<br/>
-
+【就是说改变文件名字】<br/>
 [hash] 被 compilation 生命周期的 hash 替换。（最后一个 hash 存储在记录中）<br/>
 
 默认值："[hash].hot-update.json"<br/>
