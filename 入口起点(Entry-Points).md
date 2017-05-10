@@ -34,7 +34,7 @@ const config = {
 
 对象语法<br/>
 用法：entry: {[entryChunkName: string]: string|Array<string>}<br/>
-【这个[entryChunkName: string]: string|Array<string>的意思是：key是entryChunkName，value是string类型或者是<br/>
+【这个[entryChunkName: string]: string|Array<string>的意思是：key是entryChunkName，value是string类型或者是
 Array<string>类型，而[entryChunkName: string]表示的意思是key，entryChunkName的类型是string】<br/>
 webpack.config.js<br/>
 ```
