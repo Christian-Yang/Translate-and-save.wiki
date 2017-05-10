@@ -30,11 +30,12 @@ const config = {
 };
 ```
  当你向 entry 传入一个数组时会发生什么？向 entry 属性传入「文件路径(file path)数组」将创建“多个主入口(multi-main entry)”。传入数组**这种方式有助于，在你想要多个依赖文件一起注入，并且将它们的依赖导向(graph)到一个“chunk”时。**<br/>
-当你正在寻找为「一个应用程序或只有一个入口起点的工具（即 library）」快速设置一个 webpack 配置的时候，这会是个很不错的选择。但是，使用此语法扩展(extend or scale)配置没有太多的灵活性。<br/>
+当你正在寻找为「一个应用程序或只有一个入口起点的工具（即 library）」快速设置一个 webpack 配置的时候，这会是个很不错的选择。**但是，使用此语法扩展(extend or scale)配置没有太多的灵活性。**<br/>
 
 对象语法<br/>
 用法：entry: {[entryChunkName: string]: string|Array<string>}<br/>
-
+【这个[entryChunkName: string]: string|Array<string>的意思是：key是entryChunkName，value是string类型或者是<br/>
+Array<string>类型，而[entryChunkName: string]表示的意思是key，entryChunkName的类型是string】<br/>
 webpack.config.js<br/>
 ```
 const config = {
