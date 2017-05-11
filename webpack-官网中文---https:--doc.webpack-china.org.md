@@ -32,12 +32,12 @@
 构建目标(Targets)原文：https://doc.webpack-china.org/concepts/targets/<br/>
 构建目标(Targets)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%9E%84%E5%BB%BA%E7%9B%AE%E6%A0%87(Targets)<br/>
 （11）<br/>
-模块热替换(Hot Module Replacement)原文：https://doc.webpack-china.org/concepts/hot-module-replacement/
+模块热替换(Hot Module Replacement)原文：https://doc.webpack-china.org/concepts/hot-module-replacement/<br/>
 模块热替换(Hot Module Replacement)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%A8%A1%E5%9D%97%E7%83%AD%E6%9B%BF%E6%8D%A2(Hot-Module-Replacement)<br/>
 
 
 
 指南<br/>
-（1）起步原文：https://doc.webpack-china.org/guides/get-started/
+（1）起步原文：https://doc.webpack-china.org/guides/get-started/<br/>
     起步笔记：
 
