@@ -12,4 +12,32 @@
 (4)<br/>
 加载器(Loaders)原文：https://doc.webpack-china.org/concepts/loaders/<br/>
 加载器(Loaders)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E5%8A%A0%E8%BD%BD%E5%99%A8(Loaders)<br/>
-附加：<br/>（1）如何写一个loader http://yincheng.site/webpack-loader<br/>
+附加：<br/>[1]如何写一个loader http://yincheng.site/webpack-loader<br/>
+(5)<br/>
+插件(Plugins)原文:https://doc.webpack-china.org/concepts/plugins/<br/>
+插件(Plugins)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%8F%92%E4%BB%B6(Plugins)<br/>
+(6)<br/>
+配置(Configuration)原文：https://doc.webpack-china.org/concepts/configuration/<br/>
+配置(Configuration)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E9%85%8D%E7%BD%AE(Configuration)<br/>
+(7)<br/>
+模块(Modules)原文：https://doc.webpack-china.org/concepts/modules/<br/>
+模块(Modules)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%A8%A1%E5%9D%97(Modules)<br/>
+(8)<br/>
+模块解析(Module Resolution)原文：https://doc.webpack-china.org/concepts/module-resolution/<br/>
+模块解析(Module Resolution)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%A8%A1%E5%9D%97%E8%A7%A3%E6%9E%90(Module-Resolution)<br/>
+(9)<br/>
+依赖图表(Dependency Graph)原文:https://doc.webpack-china.org/concepts/dependency-graph/<br/>
+依赖图表(Dependency Graph)笔记:https://github.com/Christian-Yang/Translate-and-save/wiki/%E4%BE%9D%E8%B5%96%E5%9B%BE%E8%A1%A8(Dependency-Graph)<br/>
+（10）<br/>
+构建目标(Targets)原文：https://doc.webpack-china.org/concepts/targets/<br/>
+构建目标(Targets)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%9E%84%E5%BB%BA%E7%9B%AE%E6%A0%87(Targets)<br/>
+（11）<br/>
+模块热替换(Hot Module Replacement)原文：https://doc.webpack-china.org/concepts/hot-module-replacement/
+模块热替换(Hot Module Replacement)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E6%A8%A1%E5%9D%97%E7%83%AD%E6%9B%BF%E6%8D%A2(Hot-Module-Replacement)<br/>
+
+
+
+指南<br/>
+（1）起步原文：https://doc.webpack-china.org/guides/get-started/
+    起步笔记：
+
