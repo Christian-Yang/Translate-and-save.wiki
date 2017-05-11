@@ -12,3 +12,4 @@
 (4)<br/>
 加载器(Loaders)原文：https://doc.webpack-china.org/concepts/loaders/
 加载器(Loaders)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E5%8A%A0%E8%BD%BD%E5%99%A8(Loaders)
+附加：（1）如何写一个loader http://yincheng.site/webpack-loader
