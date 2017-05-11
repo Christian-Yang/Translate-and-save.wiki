@@ -10,3 +10,5 @@
 输出(Output)原文：https://doc.webpack-china.org/concepts/output/
 输出(Output)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E8%BE%93%E5%87%BA(Output)
 (4)<br/>
+加载器(Loaders)原文：https://doc.webpack-china.org/concepts/loaders/
+加载器(Loaders)笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E5%8A%A0%E8%BD%BD%E5%99%A8(Loaders)
