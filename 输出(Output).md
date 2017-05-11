@@ -145,7 +145,7 @@ library 的导出格式<br/>
 如果 output.library 未设置，但是 output.libraryTarget 被设置为 var 以外的值，则「所导出对象」的每个属性都被复制到「对应的被导出对象」上（除了 amd，commonjs2 和 umd）。<br/>
 
 output.path<br/>
-导出目录为绝对路径（必选项）。<br/>
+**导出目录为绝对路径（必选项**）。<br/>
 
 [hash] 被 compilation 生命周期的 hash 替换。<br/>
 
@@ -170,7 +170,7 @@ output: {
     publicPath: "http://cdn.example.com/assets/[hash]/"
 }
 ```
-注意：在编译时不知道最终输出文件的 publicPath 的情况下，publicPath 可以留空，并且在入口起点文件运行时动态设置。如果你在编译时不知道 publicPath，你可以先忽略它，并且在入口起点设置 __webpack_public_path__。<br/>
+**注意：在编译时不知道最终输出文件的 publicPath 的情况下，publicPath 可以留空，并且在入口起点文件运行时动态设置。如果你在编译时不知道 publicPath，你可以先忽略它，并且在入口起点设置【 __webpack_public_path__。】**<br/>
 
  __webpack_public_path__ = myRuntimePublicPath<br/>
 
