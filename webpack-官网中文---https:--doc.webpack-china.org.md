@@ -39,5 +39,5 @@
 
 指南<br/>
 （1）起步原文：https://doc.webpack-china.org/guides/get-started/<br/>
-    起步笔记：
+    起步笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E8%B5%B7%E6%AD%A5<br/>
 
