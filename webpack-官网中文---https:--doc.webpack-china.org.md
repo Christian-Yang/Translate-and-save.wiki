@@ -41,3 +41,11 @@
 （1）起步原文：https://doc.webpack-china.org/guides/get-started/<br/>
     起步笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E8%B5%B7%E6%AD%A5<br/>
 
+(2)安装原文：https://doc.webpack-china.org/guides/installation/<br/>
+ 安装笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E5%AE%89%E8%A3%85<br/>
+
+(3)从 v1 迁移到 v2 原文:https://doc.webpack-china.org/guides/migrating/<br/>
+从 v1 迁移到 v2 笔记:<br/>
+(4)代码分离原文:https://doc.webpack-china.org/guides/code-splitting/<br/>
+代码分离笔记：https://github.com/Christian-Yang/Translate-and-save/wiki/%E4%BB%A3%E7%A0%81%E5%88%86%E7%A6%BB
+(5)
