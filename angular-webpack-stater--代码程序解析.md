@@ -1003,8 +1003,9 @@ webpackMerge这里合并了两个function对象，一个是commonConfig({env:ENV
 
       /**
        * The filename of the SourceMaps for the JavaScript files.
+         JavaScript文件的SourceMaps的文件名。        
        * They are inside the output.path directory.
-       *
+         它们在output.path目录中。
        * See: http://webpack.github.io/docs/configuration.html#output-sourcemapfilename
        */
       sourceMapFilename: '[file].map',
@@ -1012,11 +1013,20 @@ webpackMerge这里合并了两个function对象，一个是commonConfig({env:ENV
       /** The filename of non-entry chunks as relative path
        * inside the output.path directory.
        * [non-entry]块的文件名作为output.path目录中的相对路径。
+       * 非入口文件的那些文件的输出文件名字，也就是说在entry{}中不存在的那些文件的文件名字
        * See: http://webpack.github.io/docs/configuration.html#output-chunkfilename
        */
       chunkFilename: '[id].chunk.js',
 
+      /*如果设置了这个选项，会将bundle导出为library。 output.library是library的名字
+       如果你正在编写library，并且需要将其发布为单独的文件，请使用此选项*/
       library: 'ac_[name]',
+      /*
+        library的导出格式：
+        "var"  导出为一个变量: var  liobrary = xxx （默认）
+        如果output.library没有设置，但是output.libraryTarget被设置为var以外的值，则[所导出的对象]的每个属性
+都被复制到[对应的被导出对象]上（除了amd，commonjs2和umd）
+       */
       libraryTarget: 'var',
     },
 
