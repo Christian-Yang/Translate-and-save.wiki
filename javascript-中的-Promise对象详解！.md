@@ -1,0 +1,1 @@
+来源于阮老师的Promise，地址如下：http://es6.ruanyifeng.com/#docs/promise<br/>
