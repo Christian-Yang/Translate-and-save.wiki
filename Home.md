@@ -14,3 +14,4 @@ https://github.com/Christian-Yang/Translate-and-save/wiki/gulp-webpack-%E5%89%8D
 ## javascript学习资料集合<br/>
  javascript的Promise对象详解：http://es6.ruanyifeng.com/#docs/promise<br/>
  javascript中的import和as：https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import<br/>
+ RxJs 核心概念之Observable:https://segmentfault.com/a/1190000005051034<br/>
