@@ -12,3 +12,5 @@ https://github.com/Christian-Yang/Translate-and-save/wiki/webpack%E5%AD%A6%E4%B9
 https://github.com/Christian-Yang/Translate-and-save/wiki/gulp-webpack-%E5%89%8D%E7%AB%AF%E8%87%AA%E5%8A%A8%E6%9E%84%E5%BB%BA%E6%96%B9%E6%A1%88<br/>
 
 ## javascript学习资料集合<br/>
+### javascript的Promise对象详解：http://es6.ruanyifeng.com/#docs/promise<br/>
+### javascript中的import和as：https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import<br/>
